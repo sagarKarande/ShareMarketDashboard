@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShareMarketApp — NSE Paper Trading Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">₹</div>
+        <div>
+          <div class="brand-title">ShareMarketApp <span class="tag-paper">PAPER ONLY</span></div>
+          <div class="brand-sub" id="statusSub">Connecting to local engine…</div>
+        </div>
+      </div>
+
+      <div class="topbar-badges">
+        <span class="pill" id="marketBadge">CHECKING…</span>
+        <span class="pill pill-info" id="niftyBadge">NIFTY 50: —</span>
+        <span class="pill pill-muted" id="providerBadge">Provider: —</span>
+      </div>
+
+      <div class="topbar-capital">
+        <label for="quickCapital">Capital (₹)</label>
+        <input type="number" id="quickCapital" min="1000" step="1000" value="100000" />
+        <button class="btn btn-sm btn-primary" id="btnQuickCapital">Apply</button>
+        <a class="btn btn-sm btn-ghost" href="/guide" target="_blank" title="Plain-English User Guide">? Guide</a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" id="navTabs">
+      <button class="tab active" data-tab="scanner">Live Scanner</button>
+      <button class="tab" data-tab="trades">Paper Trades <span class="badge-count" id="activeTradeBadge">0</span></button>
+      <button class="tab" data-tab="eod">EOD Summary</button>
+      <button class="tab" data-tab="reports">Weekly &amp; Monthly</button>
+      <button class="tab" data-tab="backtest">Backtest (1M / 2M)</button>
+      <button class="tab" data-tab="lab">Improvement Lab</button>
+      <button class="tab" data-tab="swing">Long-Term / Swing</button>
+      <button class="tab" data-tab="settings">Settings &amp; MCP</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- ==================== TAB 1: LIVE SCANNER ==================== -->
+      <section id="tab-scanner" class="tab-panel active">
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-primary" id="btnScanNow">Scan Live Market</button>
+            <button class="btn btn-accent" id="btnReplayDay" title="Replays the latest completed NSE session at 10:15 AM IST through 15:15 square-off">Replay Latest Session (Test)</button>
+            <button class="btn btn-ghost" id="btnCheckProvider">Test Data / MCP Feed</button>
+          </div>
+          <div class="action-right">
+            <select id="signalStrategyFilter" class="select">
+              <option value="ALL">All Strategies</option>
+              <option value="UNIFIED_PRO">Unified Pro (Best-of-All)</option>
+              <option value="CHATGPT_V2">ChatGPT V2 (Anti-Chase 1.8R)</option>
+              <option value="CLAUDE_TOP5">Claude Top-5 (ORB + Chandelier)</option>
+              <option value="ORB_VWAP_PRO">ORB + VWAP Pro</option>
+              <option value="ADAPTIVE_BRAIN">Adaptive Brain</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Active Capital</div>
+            <div class="kpi-value" id="kpiCapital">₹1,00,000</div>
+            <div class="kpi-sub" id="kpiRiskSub">1% risk / trade</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Today Net P&amp;L</div>
+            <div class="kpi-value" id="kpiTodayNet">₹0.00</div>
+            <div class="kpi-sub" id="kpiTodayFees">Gross ₹0 | Fees ₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Signals Found</div>
+            <div class="kpi-value" id="kpiSignals">0</div>
+            <div class="kpi-sub" id="kpiLastScan">No scan yet</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Live Positions</div>
+            <div class="kpi-value" id="kpiPositions">0 Open / 0 Pending</div>
+            <div class="kpi-sub" id="kpiRegime">Regime: NEUTRAL</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Latest Multi-Strategy Scan Signals (Long &amp; Short MIS)</h3>
+            <span class="muted" id="signalMeta">—</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Symbol</th>
+                  <th>Side</th>
+                  <th>Score</th>
+                  <th>Setup</th>
+                  <th>LTP</th>
+                  <th>Trigger</th>
+                  <th>Stop-Loss</th>
+                  <th>Target 1 / T2</th>
+                  <th>RVOL</th>
+                  <th>VWAP %</th>
+                  <th>Qty (Alloc)</th>
+                  <th>News Risk</th>
+                  <th>Reasons</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="signalsTableBody">
+                <tr><td colspan="15" class="empty">No signals yet. Click <b>Scan Live Market</b> or <b>Replay Latest Session (Test)</b>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PAPER TRADES ==================== -->
+      <section id="tab-trades" class="tab-panel">
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-primary" id="btnMonitorNow">Refresh Live Triggers &amp; SL</button>
+            <button class="btn btn-danger" id="btnSquareOff">Square-Off All Active</button>
+            <a class="btn btn-ghost" href="/api/trades/export.csv" target="_blank">Export CSV</a>
+          </div>
+          <div class="action-right">
+            <select id="tradeStrategyFilter" class="select">
+              <option value="ALL">All Strategies</option>
+              <option value="UNIFIED_PRO">Unified Pro</option>
+              <option value="CHATGPT_V2">ChatGPT V2</option>
+              <option value="CLAUDE_TOP5">Claude Top-5</option>
+              <option value="ORB_VWAP_PRO">ORB + VWAP Pro</option>
+              <option value="ADAPTIVE_BRAIN">Adaptive Brain</option>
+            </select>
+            <select id="tradeStatusFilter" class="select">
+              <option value="ALL">All Statuses</option>
+              <option value="PENDING_TRIGGER">Pending Trigger</option>
+              <option value="OPEN">Open</option>
+              <option value="PARTIAL_OPEN">Partial Open (Trailing)</option>
+              <option value="CLOSED_TARGET">Closed Target</option>
+              <option value="CLOSED_TRAIL">Closed Trail</option>
+              <option value="CLOSED_SL">Closed SL</option>
+              <option value="CLOSED_EOD">Closed EOD</option>
+              <option value="EXPIRED">Expired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="arena-grid" id="arenaCards"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Automatic Paper-Trade Execution Ledger</h3>
+            <span class="muted" id="tradesMeta">Auto-monitors triggers, SL, T1 partial book, Chandelier trail &amp; 15:15 square-off</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Strategy</th>
+                  <th>Symbol</th>
+                  <th>Side</th>
+                  <th>Status</th>
+                  <th>Trigger</th>
+                  <th>Entry (Time)</th>
+                  <th>SL (Curr)</th>
+                  <th>Target 1</th>
+                  <th>Qty (Rem)</th>
+                  <th>Exit (Time)</th>
+                  <th>Gross</th>
+                  <th>Fees</th>
+                  <th>Net P&amp;L</th>
+                  <th>R</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="tradesTableBody">
+                <tr><td colspan="16" class="empty">No paper trades recorded yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: EOD SUMMARY ==================== -->
+      <section id="tab-eod" class="tab-panel">
+        <div class="action-bar">
+          <div class="action-left">
+            <label class="inline-label">Session Date:</label>
+            <input type="date" id="eodDatePicker" class="input" />
+            <button class="btn btn-primary" id="btnLoadEod">Load Summary</button>
+          </div>
+          <div class="action-right">
+            <button class="btn btn-ghost" id="btnEodLatest">Jump to Latest Active Day</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="eodKpis"></div>
+
+        <div class="card">
+          <div class="card-header"><h3>Strategy Arena Breakdown (Selected Day)</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Trades (C/O/P)</th>
+                  <th>Long / Short</th>
+                  <th>W / L</th>
+                  <th>Win Rate</th>
+                  <th>Gross P&amp;L</th>
+                  <th>Fees</th>
+                  <th>Slippage</th>
+                  <th>Net P&amp;L</th>
+                  <th>Profit Factor</th>
+                  <th>Avg R</th>
+                </tr>
+              </thead>
+              <tbody id="eodStrategyBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Transaction Details for Selected Day</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Symbol</th>
+                  <th>Side</th>
+                  <th>Status</th>
+                  <th>Entry → Exit</th>
+                  <th>Qty</th>
+                  <th>Gross P&amp;L</th>
+                  <th>Fees</th>
+                  <th>Net P&amp;L</th>
+                  <th>R</th>
+                  <th>Exit Reason</th>
+                </tr>
+              </thead>
+              <tbody id="eodTradesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: WEEKLY & MONTHLY REPORTS ==================== -->
+      <section id="tab-reports" class="tab-panel">
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-period" data-period="DAY">Today</button>
+            <button class="btn btn-period btn-primary" data-period="WEEK">This Week (7d)</button>
+            <button class="btn btn-period" data-period="MONTH">This Month (30d)</button>
+            <button class="btn btn-period" data-period="ALL">All Time</button>
+          </div>
+          <div class="action-right">
+            <select id="reportStrategyFilter" class="select">
+              <option value="ALL">All Strategies</option>
+              <option value="UNIFIED_PRO">Unified Pro</option>
+              <option value="CHATGPT_V2">ChatGPT V2</option>
+              <option value="CLAUDE_TOP5">Claude Top-5</option>
+              <option value="ORB_VWAP_PRO">ORB + VWAP Pro</option>
+              <option value="ADAPTIVE_BRAIN">Adaptive Brain</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="reportKpis"></div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header"><h3>Cumulative Net P&amp;L Curve</h3></div>
+            <div class="chart-box"><canvas id="equityChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Daily Net P&amp;L</h3></div>
+            <div class="chart-box"><canvas id="dailyPnlChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Strategy Comparison (Net P&amp;L)</h3></div>
+            <div class="chart-box"><canvas id="strategyChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Long vs Short Performance</h3></div>
+            <div class="chart-box"><canvas id="directionChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><h3>Top 5 Best Trades</h3></div>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Strategy</th><th>Symbol</th><th>Side</th><th>Net P&amp;L</th><th>R</th></tr></thead><tbody id="bestTradesBody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Top 5 Worst Trades</h3></div>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Strategy</th><th>Symbol</th><th>Side</th><th>Net P&amp;L</th><th>R</th></tr></thead><tbody id="worstTradesBody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4B: BACKTEST (1M / 2M) ==================== -->
+      <section id="tab-backtest" class="tab-panel">
+        <div class="action-bar">
+          <div class="action-left">
+            <select id="btDays" class="select">
+              <option value="5">Last 1 Week (~5 trading days)</option>
+              <option value="22" selected>Last 1 Month (~22 trading days)</option>
+              <option value="40">Last 2 Months Max (~40 trading days)</option>
+            </select>
+            <select id="btUniverse" class="select">
+              <option value="HIGH_LIQUID_50" selected>High-Liquid 52 F&amp;O (Fast ~15s)</option>
+              <option value="NIFTY50">Nifty 50 (~15s)</option>
+              <option value="NIFTY500">Nifty 500 (~1–2 min)</option>
+            </select>
+            <select id="btSignalTime" class="select">
+              <option value="09:45">Signal @ 09:45 IST</option>
+              <option value="10:00">Signal @ 10:00 IST</option>
+              <option value="10:15" selected>Signal @ 10:15 IST</option>
+              <option value="10:30">Signal @ 10:30 IST</option>
+              <option value="MULTI">Full-Day Candle-by-Candle (09:30–11:30)</option>
+            </select>
+            <button class="btn btn-primary" id="btnRunBacktest">Run Backtest</button>
+          </div>
+          <div class="action-right">
+            <select id="btHistorySelect" class="select"><option value="">Saved Runs…</option></select>
+            <button class="btn btn-accent btn-sm" id="btnBtToLab">Send to Improvement Lab</button>
+            <a class="btn btn-ghost btn-sm" id="btnBtCsv" href="#" target="_blank" style="display:none;">Export CSV</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:10px 16px;margin-bottom:14px;">
+          <div id="btStatusText" class="muted">
+            <b>Separate from Live Paper Trades:</b> Backtests are saved in their own tables so your daily/weekly live reports stay clean.
+            <i>Note: Free Yahoo Finance 5-minute data keeps up to 60 calendar days (~40 trading days / ~2 months max). 3-month 5m history requires a paid feed like Zerodha Connect.</i>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Strategy Scoreboard (Zero Look-Ahead • Conservative SL-First)</h3>
+            <span class="muted" id="btRunMeta">—</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Closed / Exp</th>
+                  <th>Long / Short</th>
+                  <th>W / L</th>
+                  <th>Win Rate</th>
+                  <th>Gross P&amp;L</th>
+                  <th>Fees</th>
+                  <th>Slippage</th>
+                  <th>Net P&amp;L</th>
+                  <th>ROI %</th>
+                  <th>Profit Factor</th>
+                  <th>Avg R</th>
+                  <th>Max Drawdown</th>
+                </tr>
+              </thead>
+              <tbody id="btScoreboardBody">
+                <tr><td colspan="13" class="empty">No backtest run selected yet. Pick <b>Last 1 Month</b> or <b>Last 2 Months Max</b> and click <b>Run Backtest</b>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Multi-Strategy Cumulative Equity Curve (Net P&amp;L ₹)</h3></div>
+          <div class="chart-box" style="height:310px;"><canvas id="btEquityChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Backtest Trade Ledger</h3>
+            <select id="btTradeStratFilter" class="select">
+              <option value="ALL">All Strategies</option>
+              <option value="UNIFIED_PRO">Unified Pro</option>
+              <option value="CHATGPT_V2">ChatGPT V2</option>
+              <option value="CLAUDE_TOP5">Claude Top-5</option>
+              <option value="ORB_VWAP_PRO">ORB + VWAP Pro</option>
+              <option value="ADAPTIVE_BRAIN">Adaptive Brain</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Strategy</th>
+                  <th>Symbol</th>
+                  <th>Side</th>
+                  <th>Status</th>
+                  <th>Entry → Exit</th>
+                  <th>Qty</th>
+                  <th>Gross</th>
+                  <th>Fees</th>
+                  <th>Net P&amp;L</th>
+                  <th>R</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="btTradesBody">
+                <tr><td colspan="12" class="empty">Run a backtest or pick a saved run above.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: IMPROVEMENT LAB ==================== -->
+      <section id="tab-lab" class="tab-panel">
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-primary" id="btnNewNote">+ Log Weekly Improvement</button>
+            <button class="btn btn-accent" id="btnAttachMetrics">Snapshot Current Week Metrics</button>
+            <a class="btn btn-ghost" href="/api/notes/export.md" target="_blank">Export Markdown (.md)</a>
+          </div>
+          <div class="action-right">
+            <select id="labStatusFilter" class="select">
+              <option value="ALL">All Statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="TESTING">Testing</option>
+              <option value="ADOPTED">Adopted</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" id="noteEditorCard" style="display:none;">
+          <div class="card-header"><h3 id="noteEditorTitle">Log Weekly Improvement Idea</h3></div>
+          <form id="noteForm" class="form-grid">
+            <input type="hidden" id="noteId" />
+            <div class="field"><label>Week Label</label><input type="text" id="noteWeek" class="input" placeholder="2026-W52" required /></div>
+            <div class="field"><label>Strategy</label>
+              <select id="noteStrategy" class="select">
+                <option value="ALL">ALL</option>
+                <option value="UNIFIED_PRO">UNIFIED_PRO</option>
+                <option value="CHATGPT_V2">CHATGPT_V2</option>
+                <option value="CLAUDE_TOP5">CLAUDE_TOP5</option>
+                <option value="ORB_VWAP_PRO">ORB_VWAP_PRO</option>
+                <option value="ADAPTIVE_BRAIN">ADAPTIVE_BRAIN</option>
+                <option value="LONG_TERM_SWING">LONG_TERM_SWING</option>
+              </select>
+            </div>
+            <div class="field"><label>Category</label>
+              <select id="noteCategory" class="select">
+                <option value="STRATEGY">STRATEGY</option>
+                <option value="RISK">RISK</option>
+                <option value="EXECUTION">EXECUTION</option>
+                <option value="DATA">DATA</option>
+                <option value="UI">UI</option>
+                <option value="PSYCHOLOGY">PSYCHOLOGY</option>
+              </select>
+            </div>
+            <div class="field"><label>Priority</label>
+              <select id="notePriority" class="select">
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM" selected>MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </div>
+            <div class="field"><label>Status</label>
+              <select id="noteStatus" class="select">
+                <option value="OPEN">OPEN</option>
+                <option value="TESTING">TESTING</option>
+                <option value="ADOPTED">ADOPTED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+            </div>
+            <div class="field field-wide"><label>Title</label><input type="text" id="noteTitle" class="input" placeholder="e.g., Tighten Short entry filter on strong Nifty trend days" required /></div>
+            <div class="field field-wide"><label>Observation (What did the weekly report show?)</label><textarea id="noteObservation" class="textarea" rows="2"></textarea></div>
+            <div class="field field-wide"><label>Hypothesis (Why will the change help?)</label><textarea id="noteHypothesis" class="textarea" rows="2"></textarea></div>
+            <div class="field field-wide"><label>Action Item (Exact rule/parameter to test next week)</label><textarea id="noteAction" class="textarea" rows="2"></textarea></div>
+            <div class="field field-wide"><label>Metrics Snapshot</label><input type="text" id="noteMetrics" class="input" placeholder="Auto-filled when you click Snapshot Current Week Metrics" /></div>
+            <div class="field field-wide"><label>Review Outcome (Fill after testing)</label><textarea id="noteOutcome" class="textarea" rows="2"></textarea></div>
+            <div class="form-actions field-wide">
+              <button type="submit" class="btn btn-primary">Save Entry</button>
+              <button type="button" class="btn btn-ghost" id="btnCancelNote">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="labNotesList" class="notes-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 6: LONG-TERM / SWING ==================== -->
+      <section id="tab-swing" class="tab-panel">
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-primary" id="btnScanSwing">Run Long-Term / Swing Scan (Daily 1Y)</button>
+          </div>
+          <div class="action-right muted">Multi-factor daily model: 50/200 DMA Stack, Golden Cross, MACD, RSI, ADX, Volume &amp; Nifty RS</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Swing / Long-Term Watchlist Candidates</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Score</th>
+                  <th>Tier</th>
+                  <th>Close</th>
+                  <th>SL (1.5×ATR)</th>
+                  <th>Target (3×ATR)</th>
+                  <th>RSI(14)</th>
+                  <th>Vol Ratio</th>
+                  <th>1M %</th>
+                  <th>3M %</th>
+                  <th>Factors</th>
+                </tr>
+              </thead>
+              <tbody id="swingTableBody">
+                <tr><td colspan="11" class="empty">Click <b>Run Long-Term / Swing Scan</b> to fetch 1-year daily charts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: SETTINGS & MCP ==================== -->
+      <section id="tab-settings" class="tab-panel">
+        <form id="settingsForm" class="card">
+          <div class="card-header">
+            <h3>Portfolio, Strategy Guardrails &amp; MCP / Broker Feed</h3>
+            <span class="muted" id="dbPathLabel">SQLite: —</span>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Total Capital (₹)</label><input type="number" id="setCapital" class="input" min="1000" step="1000" /></div>
+            <div class="field"><label>Risk Per Trade (%)</label><input type="number" id="setRiskPct" class="input" min="0.1" max="10" step="0.1" /></div>
+            <div class="field"><label>Max Allocation / Trade (%)</label><input type="number" id="setMaxAlloc" class="input" min="5" max="100" step="1" /></div>
+            <div class="field"><label>Max Positions / Strategy</label><input type="number" id="setMaxPos" class="input" min="1" max="20" /></div>
+
+            <div class="field"><label>ORB Window (Minutes)</label>
+              <select id="setOrbMin" class="select">
+                <option value="15">15 minutes (Early momentum)</option>
+                <option value="30">30 minutes (Fewer false breaks)</option>
+              </select>
+            </div>
+            <div class="field"><label>Min Relative Volume (RVOL)</label><input type="number" id="setMinRvol" class="input" min="0.5" max="5" step="0.1" /></div>
+            <div class="field"><label>Min ORB Width (%)</label><input type="number" id="setMinOrbPct" class="input" min="0" max="5" step="0.05" /></div>
+            <div class="field"><label>Max ORB Width (%)</label><input type="number" id="setMaxOrbPct" class="input" min="0.5" max="10" step="0.1" /></div>
+
+            <div class="field"><label>Entry Cutoff Time (IST)</label><input type="text" id="setEntryCutoff" class="input" placeholder="11:30" /></div>
+            <div class="field"><label>Auto Square-Off Time (IST)</label><input type="text" id="setSquareOff" class="input" placeholder="15:15" /></div>
+            <div class="field"><label>Scan Interval (sec)</label><input type="number" id="setScanInterval" class="input" min="30" max="600" /></div>
+            <div class="field"><label>Monitor Interval (sec)</label><input type="number" id="setMonitorInterval" class="input" min="10" max="120" /></div>
+
+            <div class="field"><label>Slippage per Side (%)</label><input type="number" id="setSlippage" class="input" min="0" max="1" step="0.01" /></div>
+            <div class="field"><label>Stock Universe</label>
+              <select id="setUniverse" class="select">
+                <option value="NIFTY500">Nifty 500 (Default — Broadest NSE Scan)</option>
+                <option value="NIFTY50">Nifty 50 (Large-Cap Only)</option>
+                <option value="HIGH_LIQUID_50">High-Liquid 52 F&amp;O (Fastest)</option>
+              </select>
+            </div>
+            <div class="field field-wide"><label>Primary Data Provider / MCP</label>
+              <select id="setProvider" class="select">
+                <option value="NSE_MCP_YAHOO">Official NSE MCP (FREE, no login) + Yahoo 5m fallback</option>
+                <option value="YAHOO_ONLY">Yahoo Finance Only (FREE, 5m + 1d)</option>
+                <option value="KITE_CONNECT">Zerodha Kite Connect (Optional — requires ₹500/mo paid API plan)</option>
+              </select>
+            </div>
+            <div class="field field-wide"><label>Official NSE Live MCP URL</label><input type="text" id="setNseMcpUrl" class="input" /></div>
+            <div class="field field-wide"><label>Official NSE Bhavcopy MCP URL</label><input type="text" id="setBhavcopyUrl" class="input" /></div>
+            <div class="field"><label>Zerodha Kite API Key (Optional)</label><input type="text" id="setKiteKey" class="input" placeholder="Leave blank for free NSE feed" /></div>
+            <div class="field"><label>Zerodha Kite Access Token (Optional)</label><input type="password" id="setKiteToken" class="input" placeholder="Daily access token" /></div>
+
+            <div class="field field-wide toggle-row">
+              <label><input type="checkbox" id="setAllowLong" /> Allow LONG (Buy → Sell)</label>
+              <label><input type="checkbox" id="setAllowShort" /> Allow SHORT (Sell → Buy MIS)</label>
+              <label><input type="checkbox" id="setIncludeCharges" /> Deduct NSE Brokerage + Taxes + Slippage</label>
+              <label><input type="checkbox" id="setAutoEngine" /> Auto Engine Enabled</label>
+            </div>
+
+            <div class="field field-wide toggle-row">
+              <span class="inline-label">Active Arena Strategies:</span>
+              <label><input type="checkbox" class="strat-chk" value="UNIFIED_PRO" /> Unified Pro</label>
+              <label><input type="checkbox" class="strat-chk" value="CHATGPT_V2" /> ChatGPT V2</label>
+              <label><input type="checkbox" class="strat-chk" value="CLAUDE_TOP5" /> Claude Top-5</label>
+              <label><input type="checkbox" class="strat-chk" value="ORB_VWAP_PRO" /> ORB + VWAP Pro</label>
+              <label><input type="checkbox" class="strat-chk" value="ADAPTIVE_BRAIN" /> Adaptive Brain (Consensus + WF)</label>
+            </div>
+
+            <div class="form-actions field-wide">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+              <a class="btn btn-accent" href="/api/backup/db" target="_blank">Download DB Backup (.db)</a>
+              <a class="btn btn-ghost" href="/deploy-guide" target="_blank">Cloud Deploy Guide</a>
+              <span class="muted">Note: Zerodha Kite Free (Personal) tier excludes live quotes/historical candles — free Official NSE MCP + Yahoo 5m is enabled by default.</span>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

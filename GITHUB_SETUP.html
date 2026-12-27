@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShareMarketApp — Free GitHub + iPhone Setup Guide</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #eef2ff; line-height: 1.6; max-width: 820px; margin: 0 auto; padding: 24px 18px 60px; }
+    h1 { color: #38bdf8; margin-bottom: 6px; }
+    h2 { color: #a78bfa; margin-top: 28px; border-bottom: 1px solid #253352; padding-bottom: 6px; }
+    .card { background: #121a2d; border: 1px solid #253352; border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+    .warn { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.08); }
+    code, pre { background: #19243d; border-radius: 6px; font-family: Consolas, monospace; font-size: 13px; }
+    code { padding: 2px 6px; }
+    pre { padding: 12px; overflow-x: auto; border: 1px solid #253352; }
+    li { margin: 6px 0; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34,197,94,0.16); color: #22c55e; }
+  </style>
+</head>
+<body>
+  <h1>ShareMarketApp — Free GitHub + iPhone Setup Guide <span class="tag">₹0 • NO CARD</span></h1>
+  <p>Runs automatically Mon–Fri at <b>10:15, 10:45, 11:15, 11:45, 12:15, 12:45, 13:15, 13:45, 14:15, 14:45, and 15:20 IST</b> with your home laptop completely OFF.</p>
+
+  <div class="card warn">
+    <b>Privacy Check:</b> Free GitHub Pages is a <b>public URL</b> (safe for paper-trading stats &amp; charts only). Never put Zerodha API keys or passwords in GitHub files — Telegram tokens go strictly inside encrypted <b>GitHub Repository Secrets</b>.
+  </div>
+
+  <h2>Step 1 — Create a Free GitHub Repo &amp; Push Code</h2>
+  <ol>
+    <li>Go to <b>github.com</b> → sign in → click <b>New Repository</b> (name it e.g. <code>ShareMarketApp</code>).</li>
+    <li>Choose <b>Public</b> if you want the free <b>GitHub Pages iPhone web dashboard</b> (or <b>Private</b> for Telegram-only alerts).</li>
+    <li>In PowerShell inside <code>E:\ShareMarketApp</code>, run:</li>
+  </ol>
+  <pre>git init
+git add .
+git commit -m "Initial ShareMarketApp with GitHub Actions &amp; PWA"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/ShareMarketApp.git
+git push -u origin main</pre>
+
+  <h2>Step 2 — Turn On the Free iPhone Web Dashboard (GitHub Pages)</h2>
+  <ol>
+    <li>Open your repo on GitHub → <b>Settings</b> → <b>Pages</b>.</li>
+    <li>Under <b>Build and deployment → Source</b>, select <b>Deploy from a branch</b>.</li>
+    <li>Branch: <b><code>main</code></b> | Folder: <b><code>/docs</code></b> → click <b>Save</b>.</li>
+    <li>Wait ~1 minute. Your live mobile URL appears: <code>https://YOUR_USERNAME.github.io/ShareMarketApp/</code></li>
+    <li>Open that URL on your <b>iPhone Safari</b> → tap <b>Share → Add to Home Screen</b>!</li>
+  </ol>
+
+  <h2>Step 3 — Create a Free Telegram Bot (Instant iPhone Push Alerts)</h2>
+  <ol>
+    <li>In Telegram on your iPhone, search for <b><code>@BotFather</code></b> → send <code>/newbot</code> → give it a name &amp; username → copy the <b>Bot Token</b>.</li>
+    <li>Open your new bot chat and tap <b>Start</b> (send <code>hi</code> once).</li>
+    <li>Search for <b><code>@userinfobot</code></b> → tap Start → copy your numeric <b>Id</b> (your <code>CHAT_ID</code>).</li>
+  </ol>
+
+  <h2>Step 4 — Save Secrets Safely in GitHub</h2>
+  <ol>
+    <li>In your GitHub repo → <b>Settings → Secrets and variables → Actions → New repository secret</b>.</li>
+    <li>Add <b><code>TELEGRAM_BOT_TOKEN</code></b> = your BotFather token.</li>
+    <li>Add <b><code>TELEGRAM_CHAT_ID</code></b> = your numeric chat ID.</li>
+  </ol>
+
+  <h2>Step 5 — Enable Write Permission &amp; Run a Test</h2>
+  <ol>
+    <li>Repo → <b>Settings → Actions → General → Workflow permissions</b> → pick <b>Read and write permissions</b> → <b>Save</b>.</li>
+    <li>Open the <b>Actions</b> tab → click <b>ShareMarketApp Daily Paper Trade</b> → <b>Run workflow</b> → pick <code>export</code> (or <code>scan</code>) to test!</li>
+    <li>From then on, it runs automatically every trading day Mon–Fri — ~175 min/month out of <b>2,000 free minutes/month</b>!</li>
+  </ol>
+
+  <h2>How to Sync Your Home Laptop Anytime</h2>
+  <pre>cd E:\ShareMarketApp
+git pull</pre>
+  <p>Then open <code>run_app.bat</code> (<code>http://localhost:5055</code>) to see every GitHub trade inside your full desktop app.</p>
+</body>
+</html>

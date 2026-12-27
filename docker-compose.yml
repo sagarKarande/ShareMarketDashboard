@@ -1,0 +1,16 @@
+services:
+  sharemarketapp:
+    build: .
+    container_name: sharemarketapp
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Kolkata
+      - ASPNETCORE_URLS=http://0.0.0.0:5055
+      - DatabasePath=/app/data/sharemarket.db
+    volumes:
+      - ./data:/app/data
+    ports:
+      # Safe default: bind to localhost + Tailscale/Caddy proxy on the VM.
+      # If using Tailscale on the host, you can access http://<tailscale-ip>:5055
+      # without opening port 5055 in Oracle's public firewall!
+      - "5055:5055"

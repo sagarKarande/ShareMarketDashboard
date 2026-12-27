@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ShareMarketApp — Mobile Paper Desk</title>
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShareMarket" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">₹</div>
+        <div>
+          <div class="brand-title">ShareMarketApp <span class="tag-paper">PAPER ONLY</span></div>
+          <div class="brand-sub" id="subHeader">Loading latest snapshot…</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill" id="universePill">NIFTY50</span>
+        <span class="pill pill-live" id="updatedPill">Synced</span>
+        <button class="btn btn-primary" id="btnRefresh">↻ Refresh</button>
+        <a class="btn" href="./data/trades.csv" download>CSV</a>
+      </div>
+    </header>
+
+    <nav class="tabs" id="desktopTabs">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="signals">Signals &amp; News</button>
+      <button class="tab-btn" data-tab="trades">Paper Trades</button>
+      <button class="tab-btn" data-tab="charts">Charts</button>
+      <button class="tab-btn" data-tab="backtest">Backtest Proof</button>
+    </nav>
+
+    <div class="notice" id="modeNotice" style="display:none"></div>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid" id="overviewKpis"></div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Strategy Scoreboard</h3>
+          <span class="muted" id="scheduleNote">Auto runs Mon–Fri: 10:15, 10:45–14:45 (30m), 15:20 IST</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>Closed</th><th>W/L</th><th>WR%</th><th>Gross</th><th>Fees</th><th>Slip</th><th>Net P&amp;L</th><th>PF</th><th>Avg R</th></tr>
+            </thead>
+            <tbody id="scoreboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Latest Top Picks (News Risk Checked)</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>Symbol</th><th>Side</th><th>Trigger</th><th>SL</th><th>Target</th><th>Qty</th><th>News</th></tr>
+            </thead>
+            <tbody id="quickSignalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNALS -->
+    <section id="tab-signals" class="tab-panel">
+      <div class="filter-row">
+        <select id="sigStratFilter" class="select">
+          <option value="ALL">All Strategies</option>
+          <option value="ORB_VWAP_PRO">ORB + VWAP Pro</option>
+          <option value="UNIFIED_PRO">Unified Pro</option>
+          <option value="CHATGPT_V2">ChatGPT V2</option>
+          <option value="CLAUDE_TOP5">Claude Top-5</option>
+          <option value="ADAPTIVE_BRAIN">Adaptive Brain</option>
+        </select>
+        <span class="muted" id="sigMeta"></span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>Symbol</th><th>Side</th><th>Score</th><th>LTP</th><th>Trigger</th><th>SL</th><th>Target</th><th>RVOL</th><th>Qty</th><th>News Risk</th><th>Reasons</th></tr>
+            </thead>
+            <tbody id="signalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADES -->
+    <section id="tab-trades" class="tab-panel">
+      <div class="filter-row">
+        <select id="trStratFilter" class="select">
+          <option value="ALL">All Strategies</option>
+          <option value="ORB_VWAP_PRO">ORB + VWAP Pro</option>
+          <option value="UNIFIED_PRO">Unified Pro</option>
+          <option value="CHATGPT_V2">ChatGPT V2</option>
+          <option value="CLAUDE_TOP5">Claude Top-5</option>
+          <option value="ADAPTIVE_BRAIN">Adaptive Brain</option>
+        </select>
+        <select id="trStatusFilter" class="select">
+          <option value="ALL">All Statuses</option>
+          <option value="PENDING_TRIGGER">Pending</option>
+          <option value="OPEN">Open</option>
+          <option value="CLOSED_TARGET">Closed Target</option>
+          <option value="CLOSED_SL">Closed SL</option>
+          <option value="CLOSED_EOD">Closed EOD</option>
+          <option value="CLOSED_TRAIL">Closed Trail</option>
+          <option value="EXPIRED">Expired</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Strategy</th><th>Symbol</th><th>Side</th><th>Status</th><th>Entry → Exit</th><th>Qty</th><th>Gross</th><th>Fees</th><th>Slip</th><th>Net P&amp;L</th><th>R</th><th>Reason</th></tr>
+            </thead>
+            <tbody id="tradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section id="tab-charts" class="tab-panel">
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header"><h3>Cumulative Net P&amp;L</h3></div>
+          <div class="chart-box"><canvas id="equityChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Daily Net P&amp;L</h3></div>
+          <div class="chart-box"><canvas id="dailyChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Strategy Net P&amp;L</h3></div>
+          <div class="chart-box"><canvas id="stratChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKTEST -->
+    <section id="tab-backtest" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>Featured Validated Backtest</h3>
+          <span class="muted" id="btMeta">—</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>Closed</th><th>WR%</th><th>Gross</th><th>Fees</th><th>Slip</th><th>Net P&amp;L</th><th>PF</th><th>Avg R</th><th>Max DD</th></tr>
+            </thead>
+            <tbody id="btBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Backtest Equity Curves</h3></div>
+        <div class="chart-box" style="height:280px"><canvas id="btChart"></canvas></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- iPhone Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="mobileTabs">
+    <button class="bnav-btn active" data-tab="overview"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="bnav-btn" data-tab="signals"><span class="ico">⚡</span><span>Signals</span></button>
+    <button class="bnav-btn" data-tab="trades"><span class="ico">📒</span><span>Trades</span></button>
+    <button class="bnav-btn" data-tab="charts"><span class="ico">📊</span><span>Charts</span></button>
+    <button class="bnav-btn" data-tab="backtest"><span class="ico">🧪</span><span>Proof</span></button>
+  </nav>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+name: ShareMarketApp Daily Paper Trade
+
+on:
+  schedule:
+    # Mon-Fri IST -> UTC (IST = UTC + 5:30)
+    # 10:15 IST -> 04:45 UTC (Daily Scan + Top-2 Picks + News Risk + Telegram Alert)
+    - cron: '45 4 * * 1-5'
+    # 10:45, 11:45, 12:45, 13:45, 14:45 IST -> 05:15..09:15 UTC
+    - cron: '15 5-9 * * 1-5'
+    # 11:15, 12:15, 13:15, 14:15 IST -> 05:45..08:45 UTC
+    - cron: '45 5-8 * * 1-5'
+    # 15:20 IST -> 09:50 UTC (EOD Auto Square-Off Settle + Full P&L Summary)
+    - cron: '50 9 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (scan | check | settle | export)'
+        required: true
+        default: 'export'
+        type: choice
+        options:
+          - scan
+          - check
+          - settle
+          - export
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sharemarket-daily-run
+  cancel-in-progress: false
+
+jobs:
+  paper-trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Kolkata
+      DOTNET_NOLOGO: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Determine run mode
+        id: pick
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "45 4 * * 1-5" ]; then
+            echo "mode=scan" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "50 9 * * 1-5" ]; then
+            echo "mode=settle" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=check" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run ShareMarketApp (${{ steps.pick.outputs.mode }})
+        run: dotnet run --configuration Release -- --auto-run "${{ steps.pick.outputs.mode }}"
+
+      - name: Commit updated SQLite DB & GitHub Pages snapshot
+        shell: bash
+        run: |
+          git config user.name "ShareMarketApp Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sharemarket.db docs/data/dashboard.json docs/data/trades.csv
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: auto ${{ steps.pick.outputs.mode }} ($(date '+%Y-%m-%d %H:%M IST')) [skip ci]"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push origin "${{ github.ref_name }}"

@@ -1,0 +1,22 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# SQLite transient WAL/SHM files (checkpointed into data/sharemarket.db before commit)
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# Logs & local overrides / secrets
+*.log
+*.tmp
+*.key
+*.pem
+appsettings.Local.json
+.env
+.vs/
+.vscode/
+Thumbs.db
