@@ -5,7 +5,10 @@ obj/
 *.suo
 *.cache
 
-# SQLite transient WAL/SHM files (checkpointed into data/sharemarket.db before commit)
+# SQLite transient WAL/SHM files (checkpointed into Data/sharemarket.db before commit)
+Data/*.db-wal
+Data/*.db-shm
+Data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 data/*.db-journal

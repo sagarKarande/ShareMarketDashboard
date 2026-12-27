@@ -69,6 +69,8 @@ jobs:
           fi
 
       - name: Run ShareMarketApp (${{ steps.pick.outputs.mode }})
+        env:
+          DatabasePath: Data/sharemarket.db
         run: dotnet run --configuration Release -- --auto-run "${{ steps.pick.outputs.mode }}"
 
       - name: Commit updated SQLite DB & GitHub Pages snapshot
@@ -76,7 +78,7 @@ jobs:
         run: |
           git config user.name "ShareMarketApp Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/sharemarket.db docs/data/dashboard.json docs/data/trades.csv
+          git add Data/sharemarket.db docs/data/dashboard.json docs/data/trades.csv
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

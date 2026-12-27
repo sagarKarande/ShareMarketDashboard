@@ -12,7 +12,7 @@ public sealed class DatabaseService
 
     public DatabaseService(IConfiguration config, IWebHostEnvironment env)
     {
-        var configured = config["DatabasePath"] ?? "data/sharemarket.db";
+        var configured = config["DatabasePath"] ?? "Data/sharemarket.db";
         var fullPath = Path.IsPathRooted(configured)
             ? configured
             : Path.Combine(env.ContentRootPath, configured);
@@ -138,11 +138,6 @@ public sealed class DatabaseService
                     direction TEXT NOT NULL,
                     status TEXT NOT NULL,
                     trigger_price REAL NOT NULL,
-                    signal_price REAL NOT NULL DEFAULT 0,
-                    stop_loss REAL NOT NULL DEFAULT 0,
-                    target_1 REAL NOT NULL DEFAULT 0,
-                    rvol REAL NOT NULL DEFAULT 0,
-                    score REAL NOT NULL DEFAULT 0,
                     entry_time_ist TEXT,
                     entry_price REAL,
                     initial_stop_loss REAL NOT NULL,
@@ -250,9 +245,19 @@ public sealed class DatabaseService
                 CREATE INDEX IF NOT EXISTS idx_bt_trades_run ON backtest_trades(run_id, strategy);
                 """;
 
-            await using var cmd = conn.CreateCommand();
-            cmd.CommandText = sql;
-            await cmd.ExecuteNonQueryAsync();
+            await using (var pragmaCmd = conn.CreateCommand())
+            {
+                pragmaCmd.CommandText = "PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;";
+                await pragmaCmd.ExecuteNonQueryAsync();
+            }
+
+            foreach (var stmt in sql.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (stmt.StartsWith("PRAGMA", StringComparison.OrdinalIgnoreCase)) continue;
+                await using var stmtCmd = conn.CreateCommand();
+                stmtCmd.CommandText = stmt + ";";
+                await stmtCmd.ExecuteNonQueryAsync();
+            }
 
             // Safe idempotent migrations for existing databases
             await EnsureColumnAsync(conn, "backtest_trades", "signal_price", "REAL NOT NULL DEFAULT 0");
