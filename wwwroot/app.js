@@ -11,6 +11,7 @@
     CHATGPT_V2: "ChatGPT V2",
     CLAUDE_TOP5: "Claude Top-5",
     ORB_VWAP_PRO: "ORB + VWAP Pro",
+    ORB_SIP_CRABEL: "Stocks-in-Play + NR7",
     ADAPTIVE_BRAIN: "Adaptive Brain",
     LONG_TERM_SWING: "Long-Term / Swing"
   };
@@ -501,6 +502,7 @@
     CHATGPT_V2: "#a78bfa",
     CLAUDE_TOP5: "#f59e0b",
     ORB_VWAP_PRO: "#22c55e",
+    ORB_SIP_CRABEL: "#06b6d4",
     ADAPTIVE_BRAIN: "#f59e0b"
   };
 

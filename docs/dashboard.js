@@ -2,6 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const LABELS = {
     ORB_VWAP_PRO: "ORB + VWAP Pro",
+    ORB_SIP_CRABEL: "Stocks-in-Play + NR7",
     UNIFIED_PRO: "Unified Pro",
     CHATGPT_V2: "ChatGPT V2",
     CLAUDE_TOP5: "Claude Top-5",
@@ -9,6 +10,7 @@
   };
   const COLORS = {
     ORB_VWAP_PRO: "#22c55e",
+    ORB_SIP_CRABEL: "#06b6d4",
     CLAUDE_TOP5: "#38bdf8",
     UNIFIED_PRO: "#a78bfa",
     CHATGPT_V2: "#f43f5e",

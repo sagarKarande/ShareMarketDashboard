@@ -28,18 +28,24 @@ public sealed class NewsRiskService
     private static readonly string[] RedFlagKeywords =
     [
         "q1 results", "q2 results", "q3 results", "q4 results", "quarterly results", "earnings",
-        "sebi", "fraud", "scam", "probe", "raid", "arrest", "penalty", "show-cause", "show cause",
-        "trading halt", "suspended", "suspension", "default", "nclt", "insolvency", "bankrupt",
-        "downgrade", "cuts target", "slashes target", "resigns", "resignation", "auditor",
-        "lawsuit", "litigation", "recall", "plant shut", "whistleblower", "tax demand", "ed raid",
-        "cbi ", "income tax", "pledge"
+        "profit warning", "guidance cut", "margin miss", "profit plunges", "profit drops", "profit falls",
+        "slumps", "crashes", "plunges", "tanks", "sebi", "sebi order", "fraud", "fraudulent", "scam",
+        "probe", "cci probe", "raid", "arrest", "penalty", "show-cause", "show cause", "gst notice",
+        "trading halt", "suspended", "suspension", "f&o ban", "ban period", "asm ", "gsm ",
+        "default", "nclt", "insolvency", "bankrupt", "downgrade", "downgraded", "rating cut",
+        "cuts target", "slashes target", "resigns", "resignation", "auditor",
+        "lawsuit", "litigation", "arbitration", "recall", "usfda", "import alert", "warning letter",
+        "form 483", "plant shut", "plant shutdown", "fire at", "whistleblower", "tax demand",
+        "ed raid", "cbi ", "income tax", "pledge"
     ];
 
     private static readonly string[] WatchKeywords =
     [
-        "block deal", "bulk deal", "ofs", "qip", "acquisition", "merger", "demerger",
-        "buyback", "stock split", "bonus issue", "dividend", "stake sale", "upgrade",
-        "order win", "contract win", "capex", "fundraise", "rights issue"
+        "block deal", "bulk deal", "ofs", "qip", "fpo", "acquisition", "merger", "demerger",
+        "buyback", "stock split", "bonus issue", "dividend", "ex-dividend", "record date",
+        "stake sale", "upgrade", "target raised", "initiates coverage",
+        "order win", "contract win", "joint venture", "mou ", "partnership", "approval",
+        "patent", "capex", "fundraise", "rights issue", "guidance", "fii ", "dii "
     ];
 
     public NewsRiskService(IHttpClientFactory httpFactory, ILogger<NewsRiskService> log)
@@ -154,6 +160,12 @@ public sealed class NewsRiskService
         {
             return EmptyReport(symbol, "UNKNOWN", "Could not parse news feed");
         }
+
+        // Prioritize headlines that explicitly mention the symbol
+        headlines = headlines
+            .OrderByDescending(h => h.Tag == "RED_FLAG" ? 2 : h.Tag == "WATCH" ? 1 : 0)
+            .ThenByDescending(h => h.Title.Contains(symbol, StringComparison.OrdinalIgnoreCase) ? 1 : 0)
+            .ToList();
 
         if (string.IsNullOrEmpty(topUrl) && headlines.Count > 0) topUrl = headlines[0].Link;
 

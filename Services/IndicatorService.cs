@@ -225,6 +225,108 @@ public static class IndicatorService
         return (bull, bear);
     }
 
+    public sealed record DailyContext(
+        bool IsNr4,
+        bool IsNr7,
+        bool IsInsideDay,
+        decimal PrevDayHigh,
+        decimal PrevDayLow,
+        decimal DailyAtr14,
+        decimal PrevRangePct);
+
+    /// <summary>
+    /// Aggregates completed prior-session intraday bars into daily OHLCV candles (zero extra API calls).
+    /// </summary>
+    public static List<Candle> DailyBarsFromIntraday(IReadOnlyList<Candle> priorBars)
+    {
+        var daily = new List<Candle>();
+        foreach (var grp in priorBars
+            .GroupBy(c => DateOnly.FromDateTime(c.TimestampIst))
+            .OrderBy(g => g.Key))
+        {
+            var bars = grp.OrderBy(c => c.TimestampIst).ToList();
+            if (bars.Count < 5) continue;
+            daily.Add(new Candle(
+                bars[0].TimestampIst,
+                bars[0].Open,
+                bars.Max(b => b.High),
+                bars.Min(b => b.Low),
+                bars[^1].Close,
+                bars.Sum(b => b.Volume)));
+        }
+        return daily;
+    }
+
+    /// <summary>
+    /// Toby Crabel (1990) volatility contraction &amp; prior-day reference levels (NR4 / NR7 / Inside Day / PDH / PDL).
+    /// </summary>
+    public static DailyContext ComputeDailyContext(IReadOnlyList<Candle> priorDailyBars)
+    {
+        if (priorDailyBars.Count == 0)
+            return new DailyContext(false, false, false, 0m, 0m, 0m, 0m);
+
+        var last = priorDailyBars[^1];
+        var lastRange = last.High - last.Low;
+        var prevRangePct = last.Close > 0 ? (lastRange / last.Close) * 100m : 0m;
+
+        bool isNr4 = priorDailyBars.Count >= 4 &&
+            priorDailyBars.TakeLast(4).All(b => lastRange <= (b.High - b.Low));
+        bool isNr7 = priorDailyBars.Count >= 7 &&
+            priorDailyBars.TakeLast(7).All(b => lastRange <= (b.High - b.Low));
+        bool isInside = priorDailyBars.Count >= 2 &&
+            last.High < priorDailyBars[^2].High && last.Low > priorDailyBars[^2].Low;
+
+        var atrList = Atr(priorDailyBars, Math.Min(14, Math.Max(1, priorDailyBars.Count)));
+        var dailyAtr = atrList.Count > 0 ? atrList[^1] : lastRange;
+
+        return new DailyContext(
+            isNr4,
+            isNr7,
+            isInside,
+            Math.Round(last.High, 2),
+            Math.Round(last.Low, 2),
+            Math.Round(dailyAtr, 2),
+            Math.Round(prevRangePct, 2));
+    }
+
+    /// <summary>
+    /// Zarattini, Aziz &amp; Barbon (2024) opening-window Relative Volume ("Stocks in Play"):
+    /// current session opening-range volume divided by prior 14 sessions' median opening-range volume.
+    /// </summary>
+    public static decimal OpeningRangeRelativeVolume(
+        IReadOnlyList<Candle> allCandles,
+        DateOnly sessionDate,
+        TimeSpan orbEndTime,
+        int lookbackDays = 14)
+    {
+        decimal todayVol = 0m;
+        var priorVolByDay = new Dictionary<DateOnly, decimal>();
+        for (int i = 0; i < allCandles.Count; i++)
+        {
+            var c = allCandles[i];
+            if (c.TimestampIst.TimeOfDay >= orbEndTime) continue;
+            var d = DateOnly.FromDateTime(c.TimestampIst);
+            if (d == sessionDate)
+                todayVol += c.Volume;
+            else if (d < sessionDate)
+                priorVolByDay[d] = priorVolByDay.TryGetValue(d, out var v) ? v + c.Volume : c.Volume;
+        }
+        if (todayVol <= 0 || priorVolByDay.Count == 0) return 1.0m;
+
+        var baseline = priorVolByDay
+            .Where(kv => kv.Value > 0)
+            .OrderByDescending(kv => kv.Key)
+            .Take(lookbackDays)
+            .Select(kv => kv.Value)
+            .OrderBy(v => v)
+            .ToList();
+        if (baseline.Count == 0) return 1.0m;
+
+        var mid = baseline.Count / 2;
+        var med = baseline.Count % 2 == 1 ? baseline[mid] : (baseline[mid - 1] + baseline[mid]) / 2m;
+        return med > 0 ? Math.Round(todayVol / med, 2) : 1.0m;
+    }
+
     public static decimal Pct(decimal current, decimal reference) =>
         reference != 0 ? (current / reference - 1m) * 100m : 0m;
 }

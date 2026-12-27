@@ -279,6 +279,30 @@ public sealed class DatabaseService
                 await SaveSettingsInternalAsync(conn, new AppSettings());
             }
 
+            // One-time safe migration: enable research challenger ORB_SIP_CRABEL (never re-enables if user later unchecks it)
+            await using var migCheck = conn.CreateCommand();
+            migCheck.CommandText = "SELECT COUNT(*) FROM app_settings WHERE key = 'migration_orb_sip_crabel_v1'";
+            var migDone = Convert.ToInt64(await migCheck.ExecuteScalarAsync()) > 0;
+            if (!migDone)
+            {
+                await using var readCfg = conn.CreateCommand();
+                readCfg.CommandText = "SELECT value FROM app_settings WHERE key = 'config'";
+                var raw = await readCfg.ExecuteScalarAsync() as string;
+                if (!string.IsNullOrWhiteSpace(raw))
+                {
+                    var cfg = JsonSerializer.Deserialize<AppSettings>(raw, JsonOpts);
+                    if (cfg != null && !cfg.ActiveStrategies.Contains(StrategyNames.OrbSipCrabel, StringComparer.OrdinalIgnoreCase))
+                    {
+                        cfg.ActiveStrategies.Add(StrategyNames.OrbSipCrabel);
+                        await SaveSettingsInternalAsync(conn, cfg);
+                    }
+                }
+                await using var markMig = conn.CreateCommand();
+                markMig.CommandText = "INSERT INTO app_settings (key, value, updated_at_ist) VALUES ('migration_orb_sip_crabel_v1', '1', $now);";
+                markMig.Parameters.AddWithValue("$now", NowIst().ToString("yyyy-MM-dd HH:mm:ss"));
+                await markMig.ExecuteNonQueryAsync();
+            }
+
             // Seed one starter Improvement Lab entry if empty
             await using var noteCheck = conn.CreateCommand();
             noteCheck.CommandText = "SELECT COUNT(*) FROM improvement_notes";

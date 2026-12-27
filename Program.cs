@@ -42,7 +42,8 @@ builder.Services.AddSingleton<AutomationRunner>();
 
 // Headless CLI mode for GitHub Actions cron (do not start web server or background loop)
 var autoIdx = Array.FindIndex(args, a => a.Equals("--auto-run", StringComparison.OrdinalIgnoreCase));
-if (autoIdx < 0)
+var disableAutoEngine = string.Equals(builder.Configuration["DisableAutoEngine"], "true", StringComparison.OrdinalIgnoreCase);
+if (autoIdx < 0 && !disableAutoEngine)
     builder.Services.AddHostedService<AutoTradingHostedService>();
 
 var app = builder.Build();
@@ -116,7 +117,7 @@ app.MapGet("/api/status", async (DatabaseService db, MarketDataService md, Paper
 
     return Results.Ok(new EngineStatus
     {
-        IsRunning = settings.AutoEngineEnabled,
+        IsRunning = !disableAutoEngine && settings.AutoEngineEnabled,
         IsMarketOpen = marketOpen,
         CurrentTimeIst = nowIst.ToString("dd MMM yyyy, HH:mm:ss IST"),
         MarketStatusText = marketOpen ? "NSE LIVE" : "MARKET CLOSED",
@@ -124,7 +125,9 @@ app.MapGet("/api/status", async (DatabaseService db, MarketDataService md, Paper
         ProviderHealth = md.LastHealthMessage,
         LastScanTimeIst = engine.LastScanTimeIst,
         LastMonitorTimeIst = engine.LastMonitorTimeIst,
-        LastMessage = engine.LastMessage,
+        LastMessage = disableAutoEngine && string.IsNullOrWhiteSpace(engine.LastScanTimeIst)
+            ? "GitHub Mirror Mode (auto-engine disabled on IIS)"
+            : engine.LastMessage,
         NiftyPrice = engine.NiftyPrice,
         NiftyChangePct = engine.NiftyChangePct,
         MarketRegime = engine.MarketRegime,

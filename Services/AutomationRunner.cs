@@ -626,6 +626,7 @@ public sealed class AutomationRunner
     private static string ShortStrat(string code) => code switch
     {
         StrategyNames.OrbVwapPro => "ORB+VWAP",
+        StrategyNames.OrbSipCrabel => "SIP+NR7",
         StrategyNames.UnifiedPro => "UnifiedPro",
         StrategyNames.ChatGptV2 => "ChatGPT V2",
         StrategyNames.ClaudeTop5 => "Claude Top5",

@@ -31,6 +31,7 @@ public sealed class AppSettings
         StrategyNames.ChatGptV2,
         StrategyNames.ClaudeTop5,
         StrategyNames.OrbVwapPro,
+        StrategyNames.OrbSipCrabel,
         StrategyNames.AdaptiveBrain
     ];
 }
@@ -41,12 +42,13 @@ public static class StrategyNames
     public const string ChatGptV2 = "CHATGPT_V2";
     public const string ClaudeTop5 = "CLAUDE_TOP5";
     public const string OrbVwapPro = "ORB_VWAP_PRO";
+    public const string OrbSipCrabel = "ORB_SIP_CRABEL";
     public const string AdaptiveBrain = "ADAPTIVE_BRAIN";
     public const string LongTermSwing = "LONG_TERM_SWING";
 
     public static readonly string[] IntradayStrategies =
     [
-        UnifiedPro, ChatGptV2, ClaudeTop5, OrbVwapPro, AdaptiveBrain
+        UnifiedPro, ChatGptV2, ClaudeTop5, OrbVwapPro, OrbSipCrabel, AdaptiveBrain
     ];
 
     public static readonly string[] BaseIntradayStrategies =
@@ -60,6 +62,7 @@ public static class StrategyNames
         ChatGptV2 => "ChatGPT V2 (Anti-Chase 2.0R)",
         ClaudeTop5 => "Claude Top-5 (ORB + Chandelier)",
         OrbVwapPro => "ORB + VWAP Pro (2.5R/EOD)",
+        OrbSipCrabel => "ORB Stocks-in-Play + NR7 (2.5R/EOD)",
         AdaptiveBrain => "Adaptive Brain (Consensus + WF)",
         LongTermSwing => "Long-Term / Swing",
         _ => code

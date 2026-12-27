@@ -33,7 +33,15 @@ public sealed class StrategyEngine
         decimal Rsi14,
         string? BullPattern,
         string? BearPattern,
-        int DayBarCount);
+        int DayBarCount,
+        decimal OrbRvol = 1.0m,
+        decimal OrbClose = 0m,
+        bool IsNr4 = false,
+        bool IsNr7 = false,
+        bool IsInsideDay = false,
+        decimal PrevDayHigh = 0m,
+        decimal PrevDayLow = 0m,
+        decimal DailyAtr14 = 0m);
 
     public SymbolFeatures? ComputeFeatures(string symbol, IReadOnlyList<Candle> candles5m, int orbMinutes, DateOnly? targetDate = null)
     {
@@ -70,6 +78,11 @@ public sealed class StrategyEngine
         var vwapDist = IndicatorService.Pct(p, vwap);
         var cutoffTime = todayBars[^1].TimestampIst.TimeOfDay;
         var rvol = IndicatorService.RelativeVolume(scoped, tradeDate, cutoffTime, 15);
+        var orbEndTime = new TimeSpan(9, 15, 0).Add(TimeSpan.FromMinutes(Math.Clamp(orbMinutes, 5, 60)));
+        var orbRvol = IndicatorService.OpeningRangeRelativeVolume(scoped, tradeDate, orbEndTime, 14);
+        var orbClose = orbSlice[^1].Close;
+        var priorDaily = IndicatorService.DailyBarsFromIntraday(priorBars);
+        var dailyCtx = IndicatorService.ComputeDailyContext(priorDaily);
         var atr = atrList[^1];
         var atrPct = p > 0 ? (atr / p) * 100m : 0m;
         var (bullPat, bearPat) = IndicatorService.DetectCandlestickPattern(todayBars);
@@ -102,7 +115,15 @@ public sealed class StrategyEngine
             Math.Round(rsi14List[^1], 1),
             bullPat,
             bearPat,
-            todayBars.Count);
+            todayBars.Count,
+            orbRvol,
+            Math.Round(orbClose, 2),
+            dailyCtx.IsNr4,
+            dailyCtx.IsNr7,
+            dailyCtx.IsInsideDay,
+            dailyCtx.PrevDayHigh,
+            dailyCtx.PrevDayLow,
+            dailyCtx.DailyAtr14);
     }
 
     public List<ScanSignal> EvaluateIntradayStrategies(
@@ -124,6 +145,8 @@ public sealed class StrategyEngine
             allSignals.AddRange(RunClaudeTop5(scanRunId, nowIst, features, settings));
         if (active.Contains(StrategyNames.OrbVwapPro))
             allSignals.AddRange(RunOrbVwapPro(scanRunId, nowIst, features, settings));
+        if (active.Contains(StrategyNames.OrbSipCrabel))
+            allSignals.AddRange(RunOrbSipCrabel(scanRunId, nowIst, features, niftyChangePct, settings));
 
         if (active.Contains(StrategyNames.AdaptiveBrain))
         {
@@ -412,6 +435,68 @@ public sealed class StrategyEngine
             var (qty, alloc) = SizePosition(s, trigger, riskDist, equalSplit: false);
             list.Add(NewSignal(runId, nowIst, StrategyNames.OrbVwapPro, f, dir, Math.Round(score, 2), "ORB_VWAP_ALIGNED", trigger, sl, t1, t2, 0m, qty, alloc,
                 $"{s.OrbMinutes}m ORB ({f.OrbRangePct:F2}%) | VWAP side | RVOL {f.Rvol:F2}x | SL>=1.25% | 2.5R/EOD"));
+        }
+
+        return list.OrderByDescending(x => x.Score).ThenByDescending(x => x.Rvol).Take(s.MaxOpenPositionsPerStrategy).ToList();
+    }
+
+    /// <summary>
+    /// Challenger strategy synthesizing:
+    /// 1. Zarattini, Aziz &amp; Barbon (2024): "Stocks in Play" — Opening-window RVOL + Opening-range candle direction.
+    /// 2. Toby Crabel (1990): NR4 / NR7 / Inside-Day volatility contraction + PDH/PDL breakout confluence.
+    /// 3. Broad-index regime guard (^NSEI) to avoid fighting strong NIFTY 50 beta trends.
+    /// Runs head-to-head against ORB_VWAP_PRO in forward paper trading &amp; backtests.
+    /// </summary>
+    private List<ScanSignal> RunOrbSipCrabel(long runId, string nowIst, IReadOnlyList<SymbolFeatures> items, decimal niftyChg, AppSettings s)
+    {
+        var list = new List<ScanSignal>();
+        foreach (var f in items)
+        {
+            if (!f.OrbComplete) continue;
+            if (f.OrbRangePct < s.MinOrbRangePct || f.OrbRangePct > s.MaxOrbRangePct) continue;
+
+            // Opening-window Relative Volume ("Stocks in Play" institutional flow)
+            if (f.OrbRvol < 1.15m) continue;
+
+            // Zarattini et al. (2024): direction strictly follows the opening auction candle
+            bool orbBullish = f.OrbClose > f.Open;
+            bool orbBearish = f.OrbClose < f.Open;
+
+            bool longSetup = s.AllowLong && orbBullish && niftyChg >= -0.50m &&
+                f.CurrentPrice > f.Vwap && f.CurrentPrice >= f.OrbHigh * 0.999m && f.CurrentPrice <= f.OrbHigh * 1.015m;
+            bool shortSetup = s.AllowShort && orbBearish && niftyChg <= 0.50m &&
+                f.CurrentPrice < f.Vwap && f.CurrentPrice <= f.OrbLow * 1.001m && f.CurrentPrice >= f.OrbLow * 0.985m;
+            if (!longSetup && !shortSetup) continue;
+
+            string dir = longSetup ? "LONG" : "SHORT";
+            bool isLong = dir == "LONG";
+
+            // Honest stop-entry trigger (never better than current market price)
+            decimal trigger = isLong
+                ? Math.Round(Math.Max(f.OrbHigh * 1.0005m, f.CurrentPrice * 1.0005m), 2)
+                : Math.Round(Math.Min(f.OrbLow * 0.9995m, f.CurrentPrice * 0.9995m), 2);
+
+            // Volatility-calibrated stop using Daily ATR (25%) with friction-safe 1.25%-2.5% band
+            decimal atrRef = f.DailyAtr14 > 0m ? f.DailyAtr14 * 0.25m : f.Atr * 1.25m;
+            decimal riskDist = Math.Clamp(atrRef, trigger * 0.0125m, trigger * 0.025m);
+            decimal sl = isLong ? Math.Round(trigger - riskDist, 2) : Math.Round(trigger + riskDist, 2);
+            decimal t1 = isLong ? Math.Round(trigger + 2.5m * riskDist, 2) : Math.Round(Math.Max(0.05m, trigger - 2.5m * riskDist), 2);
+
+            // Score: OrbRvol primary + Crabel contraction + PDH/PDL + NIFTY regime alignment
+            decimal score = 52m + Math.Min(28m, (f.OrbRvol - 1m) * 16m);
+            var tags = new List<string> { $"OrbRVOL {f.OrbRvol:F2}x", orbBullish ? "Bull ORB" : "Bear ORB" };
+            if (f.IsNr7) { score += 12m; tags.Add("NR7"); }
+            else if (f.IsNr4) { score += 7m; tags.Add("NR4"); }
+            if (f.IsInsideDay) { score += 6m; tags.Add("InsideDay"); }
+            if (isLong && f.PrevDayHigh > 0m && f.CurrentPrice >= f.PrevDayHigh) { score += 8m; tags.Add(">PDH"); }
+            if (!isLong && f.PrevDayLow > 0m && f.CurrentPrice <= f.PrevDayLow) { score += 8m; tags.Add("<PDL"); }
+            if ((isLong && niftyChg > 0.15m) || (!isLong && niftyChg < -0.15m)) { score += 6m; tags.Add("WithNifty"); }
+            tags.Add("2.5R/EOD");
+
+            var (qty, alloc) = SizePosition(s, trigger, riskDist, equalSplit: false);
+            string quality = f.IsNr7 ? "SIP_NR7" : (f.IsNr4 ? "SIP_NR4" : "STOCKS_IN_PLAY");
+            list.Add(NewSignal(runId, nowIst, StrategyNames.OrbSipCrabel, f, dir, Math.Clamp(Math.Round(score, 2), 0m, 100m),
+                quality, trigger, sl, t1, t1, 0m, qty, alloc, string.Join(" | ", tags)));
         }
 
         return list.OrderByDescending(x => x.Score).ThenByDescending(x => x.Rvol).Take(s.MaxOpenPositionsPerStrategy).ToList();
