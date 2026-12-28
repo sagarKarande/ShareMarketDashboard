@@ -60,7 +60,7 @@
 - `10:30 IST`: `NIFTY50` `-₹16,072` (1/6 green) | `NIFTY500` `-₹39,926`
 
 ## Next Steps
-1. **Update `cron-job.org` Job #1 minute `15 → 00` (`10:00 IST`)** and optionally add Hour `10` to Job #3 (`10:15 IST` check).
-2. **Verify Tue, 29 Dec `10:00 IST` Telegram alert** fires on time via `cron-job.org` (and confirm cleaner News Risk badges!).
+1. **Verify Tue, 29 Dec `10:00 IST` Telegram alert** fires on time via `cron-job.org` (Job #1 already updated to `10:00 IST`!) and confirm cleaner News Risk badges.
+2. **Optional — Re-run `setup_iis.ps1` (PowerShell Admin)** once to refresh `https://sharemarket.local` UI & `/guide`.
 3. **Rotate pasted GitHub PAT (`cron-job-sharemarket`)** and old Telegram token if still pending.
 4. **Forward-paper-trade `NIFTY50 @ 10:00 IST (1× Cash)` for 4–8 weeks** before considering real money or margin.
