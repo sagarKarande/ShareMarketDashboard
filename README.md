@@ -31,8 +31,8 @@ Triggered on exact IST times by **`cron-job.org`** calling GitHub Actions (`work
 
 | Time (IST) | Mode | What Happens |
 |---|---|---|
-| **10:15 AM** | `scan` | Scans `NIFTY50`, runs all 6 strategies, checks stock news risk, queues Top-2 trades per strategy, sends **Telegram alert**, updates iPhone dashboard. |
-| **10:45 AM – 2:45 PM** *(every 30 min)* | `check` | Checks if triggers, stop-loss, targets, or trailing stops were hit. Sends Telegram updates when anything changes. |
+| **10:00 AM** | `scan` | Scans `NIFTY50` (validated sweet spot!), runs all 6 strategies, checks stock news risk, queues Top-2 trades per strategy, sends **Telegram alert**, updates iPhone dashboard. |
+| **10:15 AM – 2:45 PM** *(every 30 min)* | `check` | Checks if triggers, stop-loss, targets, or trailing stops were hit. Sends Telegram updates when anything changes. |
 | **3:20 PM** | `settle` | Squares off remaining trades at `15:15 IST`, deducts realistic NSE fees + slippage, sends **Telegram EOD summary**, saves `trades.csv` + `dashboard.json`. |
 
 ---

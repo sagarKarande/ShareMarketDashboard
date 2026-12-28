@@ -72,7 +72,7 @@
     const notice = $("modeNotice");
     if (data.usingDemoFallback) {
       notice.style.display = "block";
-      notice.innerHTML = "ℹ️ Showing latest replay/demo session until the first scheduled <b>10:15 IST</b> GitHub Actions live scan runs.";
+      notice.innerHTML = "ℹ️ Showing latest replay/demo session until the first scheduled <b>10:00 IST</b> live scan runs.";
     } else {
       notice.style.display = "none";
     }

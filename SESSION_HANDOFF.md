@@ -21,9 +21,9 @@
 ## Live Automation (Exact IST Times via cron-job.org, ₹0, Laptop OFF)
 - **Why changed on 28 Dec:** GitHub Actions free `schedule:` cron fired **~9 hours late** (`10:15` ran at `19:12`, `10:45` at `19:51`, `11:15` at `20:21`, remaining runs dropped). Removed `schedule:` in commit `134a35a`.
 - **Now active on `cron-job.org` (`Asia/Kolkata`, Mon–Fri → `workflow_dispatch`):**
-  - `10:15 IST` → `scan`
+  - `10:00 IST` → `scan` *(switched from 10:15 after 4-point 40d proof: `09:45 +₹2.4k`, **`10:00 +₹24.1k`**, `10:15 +₹8.2k`, `10:30 -₹16.1k` on `NIFTY50`!)*
+  - `10:15, 11:15, 12:15, 13:15, 14:15 IST` → `check`
   - `10:45, 11:45, 12:45, 13:45, 14:45 IST` → `check`
-  - `11:15, 12:15, 13:15, 14:15 IST` → `check`
   - `15:20 IST` → `settle`
   - Both test dispatches verified green (`#52351950062` @ `23:22:42 IST`, `#52352573189` @ `23:26:17 IST`), zero duplicates.
 - **Telegram Bot:** `@MysharemarketSK_bot` (`TELEGRAM_CHAT_ID = 1194041594`)
@@ -52,9 +52,15 @@
   - Optional `IntradayLeverage` (`1×`–`5×`, default `1× Cash`, risk-capped for all strategies).
   - Fixed `NewsRiskService.cs` false alarms (headline-to-stock relevance filter + word-boundary matching for short tickers like `ITC`, replaced generic `"earnings"` with event phrases, matched summary keyword to actual displayed headline).
 
+## 4-Point Backtest Proof (Runs #14–#19, 29 Dec 2026 — 40d, ₹1L, 1× Cash)
+- `09:45 IST`: `NIFTY50` `+₹2,395` (3/6 green) | `NIFTY500` `-₹19,934`
+- **`10:00 IST` (WINNER):** **`NIFTY50` `+₹24,052` (5/6 green!)** | `NIFTY500` `-₹10,644`
+  - `CLAUDE_TOP5` `+₹7,539` (59.3% WR, PF 1.75) | `UNIFIED_PRO` `+₹6,246` | `ADAPTIVE_BRAIN` `+₹5,250` | `ORB_VWAP_PRO` `+₹3,607` (both H1+ & H2+!) | `CHATGPT_V2` `+₹1,750` | `ORB_SIP_CRABEL` `-₹340`
+- `10:15 IST` (Run #10, 5 strats): `NIFTY50` `+₹8,235` | `NIFTY500` `-₹23,164` (Run #9)
+- `10:30 IST`: `NIFTY50` `-₹16,072` (1/6 green) | `NIFTY500` `-₹39,926`
+
 ## Next Steps
-1. **Re-run `setup_iis.ps1` (PowerShell Admin)** to publish `e210535` + updated plain-English guides to `C:\inetpub\ShareMarketApp\`.
-2. **Verify Tue, 29 Dec `10:15 IST` Telegram alert** fires on time via `cron-job.org` (and confirm cleaner News Risk badges!).
-3. **Run 42-day Backtest (`NIFTY50`)** in the laptop app to compare `ORB_SIP_CRABEL` vs `ORB_VWAP_PRO` (and optionally compare `1×` vs `5×` MIS with 1% risk cap).
-4. **Rotate pasted GitHub PAT (`cron-job-sharemarket`)** and old Telegram token if still pending.
-5. **Forward-paper-trade at `1× Cash` for 4–8 weeks** before considering real money or margin.
+1. **Update `cron-job.org` Job #1 minute `15 → 00` (`10:00 IST`)** and optionally add Hour `10` to Job #3 (`10:15 IST` check).
+2. **Verify Tue, 29 Dec `10:00 IST` Telegram alert** fires on time via `cron-job.org` (and confirm cleaner News Risk badges!).
+3. **Rotate pasted GitHub PAT (`cron-job-sharemarket`)** and old Telegram token if still pending.
+4. **Forward-paper-trade `NIFTY50 @ 10:00 IST (1× Cash)` for 4–8 weeks** before considering real money or margin.

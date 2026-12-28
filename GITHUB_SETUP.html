@@ -45,9 +45,9 @@
   <table>
     <thead><tr><th>#</th><th>Job Name</th><th>Hours (Mon–Fri)</th><th>Minute</th><th>JSON Body</th><th>What It Does</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>ShareMarket 10:15 Scan</td><td>10</td><td>15</td><td><code>{"ref":"main","inputs":{"mode":"scan"}}</code></td><td>Morning scan, Top-2 picks per strategy, news check, Telegram alert</td></tr>
+      <tr><td>1</td><td>ShareMarket 10:00 Scan</td><td>10</td><td>00</td><td><code>{"ref":"main","inputs":{"mode":"scan"}}</code></td><td>Morning scan (validated peak!), Top-2 picks, news check, Telegram alert</td></tr>
       <tr><td>2</td><td>ShareMarket Check (:45)</td><td>10, 11, 12, 13, 14</td><td>45</td><td><code>{"ref":"main","inputs":{"mode":"check"}}</code></td><td>Progress check at 10:45, 11:45, 12:45, 13:45, 14:45 IST</td></tr>
-      <tr><td>3</td><td>ShareMarket Check (:15)</td><td>11, 12, 13, 14</td><td>15</td><td><code>{"ref":"main","inputs":{"mode":"check"}}</code></td><td>Progress check at 11:15, 12:15, 13:15, 14:15 IST</td></tr>
+      <tr><td>3</td><td>ShareMarket Check (:15)</td><td>10, 11, 12, 13, 14</td><td>15</td><td><code>{"ref":"main","inputs":{"mode":"check"}}</code></td><td>Progress check at 10:15, 11:15, 12:15, 13:15, 14:15 IST</td></tr>
       <tr><td>4</td><td>ShareMarket 15:20 Settle</td><td>15</td><td>20</td><td><code>{"ref":"main","inputs":{"mode":"settle"}}</code></td><td>Auto square-off at 15:15, final fees/slippage, EOD Telegram summary</td></tr>
     </tbody>
   </table>

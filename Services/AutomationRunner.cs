@@ -7,7 +7,7 @@ using ShareMarketApp.Models;
 namespace ShareMarketApp.Services;
 
 /// <summary>
-/// Headless CLI runner for GitHub Actions cron (10:15 scan, 10:45-14:45 checks, 15:20 EOD settle).
+/// Headless CLI runner for GitHub Actions cron (10:00 scan, 10:15-14:45 checks, 15:20 EOD settle).
 /// Reuses the exact same StrategyEngine, NewsRiskService, FeeCalculator & SQLite database as the web app.
 /// Exports docs/data/dashboard.json + docs/data/trades.csv for the GitHub Pages mobile PWA dashboard.
 /// </summary>
@@ -98,7 +98,7 @@ public sealed class AutomationRunner
     private async Task<DateOnly?> RunDailyScanAsync(AppSettings settings, DateTime nowIst, string pagesUrl, bool isSettleCatchup, CancellationToken ct)
     {
         var symbols = await _universe.GetSymbolsAsync(settings.UniverseMode, ct);
-        var signalCutoff = new TimeSpan(10, 15, 0);
+        var signalCutoff = new TimeSpan(10, 0, 0);
         var barMap = await Fetch5mBarsAsync(symbols, "30d", ct);
         if (barMap.IsEmpty)
         {
@@ -126,7 +126,7 @@ public sealed class AutomationRunner
             return tradeDate;
         }
 
-        // Compute Nifty % change strictly up to 10:15 IST
+        // Compute Nifty % change strictly up to 10:00 IST
         var niftyBars = await _marketData.GetCandlesAsync("^NSEI", "5m", "15d", ct);
         var nPrior = niftyBars.Where(c => DateOnly.FromDateTime(c.TimestampIst) < tradeDate).ToList();
         var nAt = niftyBars.Where(c => DateOnly.FromDateTime(c.TimestampIst) == tradeDate && c.TimestampIst.TimeOfDay <= signalCutoff).ToList();
@@ -162,7 +162,7 @@ public sealed class AutomationRunner
         var weights = await ComputeLiveWeightsAsync();
         var signals = _strategy.EvaluateIntradayStrategies(runId, features, nChg, settings, weights);
         await EnrichNewsAsync(signals, ct);
-        foreach (var s in signals) s.SignalTimeIst = $"{tradeDateStr} 10:15:00";
+        foreach (var s in signals) s.SignalTimeIst = $"{tradeDateStr} 10:00:00";
 
         var saved = await _db.InsertSignalsAsync(signals);
         await _engine.QueueTradesFromSignalsAsync(saved.Where(s => !s.IsSwing), settings, isDemo: false);
@@ -170,7 +170,7 @@ public sealed class AutomationRunner
         if (!isSettleCatchup)
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"<b>📈 ShareMarketApp — 10:15 IST Scan</b>");
+            sb.AppendLine($"<b>📈 ShareMarketApp — 10:00 IST Scan</b>");
             sb.AppendLine($"Date: <b>{tradeDateStr}</b> | {TelegramNotifier.Esc(settings.UniverseMode)} | Nifty: <b>{nPrice:N0} ({nChg:+0.00;-0.00;0.00}%) {regime}</b>");
             sb.AppendLine();
 
@@ -213,8 +213,8 @@ public sealed class AutomationRunner
         var active = (await _db.GetTradesAsync(todayStr, todayStr, activeOnly: true)).Where(t => !t.IsDemo).ToList();
         if (active.Count == 0)
         {
-            // Catch up if the 10:15 scan was missed by GitHub cron and market is open
-            if (PaperTradingEngine.IsMarketOpenIst(nowIst) && nowIst.TimeOfDay >= new TimeSpan(10, 20, 0) && nowIst.TimeOfDay <= new TimeSpan(14, 55, 0))
+            // Catch up if the 10:00 scan was missed and market is open
+            if (PaperTradingEngine.IsMarketOpenIst(nowIst) && nowIst.TimeOfDay >= new TimeSpan(10, 5, 0) && nowIst.TimeOfDay <= new TimeSpan(14, 55, 0))
             {
                 var scanned = await RunDailyScanAsync(settings, nowIst, pagesUrl, isSettleCatchup: true, ct);
                 if (scanned != null)
@@ -237,12 +237,12 @@ public sealed class AutomationRunner
         {
             if (!DateOnly.TryParse(t.TradeDate, out var td)) continue;
             if (!barMap.TryGetValue(t.Symbol, out var allBars)) continue;
-            var after1015 = allBars.Where(c => DateOnly.FromDateTime(c.TimestampIst) == td && c.TimestampIst.TimeOfDay > new TimeSpan(10, 15, 0))
+            var afterScan = allBars.Where(c => DateOnly.FromDateTime(c.TimestampIst) == td && c.TimestampIst.TimeOfDay > new TimeSpan(10, 0, 0))
                 .OrderBy(c => c.TimestampIst).ToList();
-            if (after1015.Count == 0) continue;
+            if (afterScan.Count == 0) continue;
 
             var prevStatus = t.Status;
-            EvaluateTradeProgress(t, after1015, entryCutoff, sqOff, settings, allowEodFallback: false);
+            EvaluateTradeProgress(t, afterScan, entryCutoff, sqOff, settings, allowEodFallback: false);
             await _db.UpdateTradeAsync(t);
 
             if (t.Status != prevStatus)
@@ -297,11 +297,11 @@ public sealed class AutomationRunner
             {
                 if (!DateOnly.TryParse(t.TradeDate, out var td)) continue;
                 if (!barMap.TryGetValue(t.Symbol, out var allBars)) continue;
-                var after1015 = allBars.Where(c => DateOnly.FromDateTime(c.TimestampIst) == td && c.TimestampIst.TimeOfDay > new TimeSpan(10, 15, 0))
+                var afterScan = allBars.Where(c => DateOnly.FromDateTime(c.TimestampIst) == td && c.TimestampIst.TimeOfDay > new TimeSpan(10, 0, 0))
                     .OrderBy(c => c.TimestampIst).ToList();
-                if (after1015.Count == 0) continue;
+                if (afterScan.Count == 0) continue;
 
-                EvaluateTradeProgress(t, after1015, entryCutoff, sqOff, settings, allowEodFallback: true);
+                EvaluateTradeProgress(t, afterScan, entryCutoff, sqOff, settings, allowEodFallback: true);
                 await _db.UpdateTradeAsync(t);
             }
         }
@@ -348,7 +348,7 @@ public sealed class AutomationRunner
         decimal slipPct = settings.IncludeCharges ? settings.SlippagePct : 0m;
         t.LastPrice = bars[^1].Close;
 
-        // Fresh chronological simulation from 10:15 prevents double-booking across repeated check runs
+        // Fresh chronological simulation from 10:00 prevents double-booking across repeated check runs
         t.GrossPnl = 0m; t.Fees = 0m; t.SlippageCost = 0m; t.NetPnl = 0m; t.UnrealizedPnl = 0m;
         t.T1BookedQty = 0; t.T1ExitPrice = null; t.T1ExitTimeIst = null;
         t.RemainingQty = t.InitialQty; t.CurrentStopLoss = t.InitialStopLoss;

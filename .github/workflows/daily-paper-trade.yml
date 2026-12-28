@@ -3,8 +3,8 @@ name: ShareMarketApp Daily Paper Trade
 on:
   # Exact-time Mon-Fri IST triggers are managed by cron-job.org via workflow_dispatch
   # (GitHub Actions free-tier schedule: cron had ~9h delays / dropped runs on 28 Dec 2026).
-  # - 10:15 IST -> scan
-  # - 10:45, 11:15, 11:45, 12:15, 12:45, 13:15, 13:45, 14:15, 14:45 IST -> check
+  # - 10:00 IST -> scan (validated 4-point peak on NIFTY50: +₹24,052 over 40d)
+  # - 10:15, 10:45, 11:15, 11:45, 12:15, 12:45, 13:15, 13:45, 14:15, 14:45 IST -> check
   # - 15:20 IST -> settle
   workflow_dispatch:
     inputs:
