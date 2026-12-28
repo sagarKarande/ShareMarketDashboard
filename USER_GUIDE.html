@@ -3,441 +3,295 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShareMarketApp — Simple User Guide (Plain English)</title>
+  <title>ShareMarketApp — Laptop Dashboard Guide (Plain English)</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --blue: #0284c7;
-      --blue-bg: #e0f2fe;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-      --red: #b91c1c;
-      --red-bg: #fee2e2;
-      --amber: #b45309;
-      --amber-bg: #fef3c7;
-      --purple: #6d28d9;
-      --purple-bg: #ede9fe;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --blue: #0284c7; --blue-bg: #e0f2fe; --green: #15803d; --green-bg: #dcfce7;
+      --red: #b91c1c; --red-bg: #fee2e2; --amber: #b45309; --amber-bg: #fef3c7;
+      --purple: #6d28d9; --purple-bg: #ede9fe;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 15px;
-    }
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0284c7 100%);
-      color: #fff;
-      padding: 44px 24px 36px;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0284c7 100%); color: #fff; padding: 40px 22px 32px; }
     .hero-inner { max-width: 1020px; margin: 0 auto; }
-    .hero h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.02em; }
-    .hero p { margin: 0; font-size: 17px; color: #dbeafe; max-width: 780px; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .badge {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-    }
-    .container { max-width: 1020px; margin: 26px auto 60px; padding: 0 20px; }
-    .toc {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px 22px; margin-bottom: 24px;
-    }
-    .toc h2 { margin: 0 0 10px; font-size: 16px; }
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 18px; }
+    .hero h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 16px; color: #dbeafe; max-width: 780px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+    .container { max-width: 1020px; margin: 22px auto 60px; padding: 0 18px; }
+    .toc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; }
+    .toc h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 6px 16px; }
     .toc a { color: var(--blue); text-decoration: none; font-weight: 500; font-size: 14px; }
     .toc a:hover { text-decoration: underline; }
-    section.card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 24px 26px; margin-bottom: 22px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    h2 { margin-top: 0; font-size: 22px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-    h3 { font-size: 17px; margin: 20px 0 8px; color: #1e293b; }
-    p { margin: 10px 0; color: #334155; }
-    ul, ol { margin: 8px 0 12px 20px; color: #334155; }
-    li { margin-bottom: 6px; }
-    .callout {
-      border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 14.5px;
-      border-left: 4px solid var(--blue); background: var(--blue-bg); color: #0c4a6e;
-    }
+    section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    h2.sec-title { margin: 0 0 12px; font-size: 21px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h3 { margin: 18px 0 8px; font-size: 16px; color: #1e293b; }
+    p { margin: 8px 0; color: #334155; }
+    ul, ol { margin: 8px 0; padding-left: 22px; color: #334155; }
+    li { margin: 5px 0; }
+    .callout { border-radius: 10px; padding: 13px 16px; margin: 12px 0; border-left: 4px solid var(--blue); background: var(--blue-bg); color: #0c4a6e; font-size: 14.5px; }
     .callout.warn { border-color: var(--amber); background: var(--amber-bg); color: #78350f; }
     .callout.good { border-color: var(--green); background: var(--green-bg); color: #14532d; }
-    .callout.danger { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
-    .mini-box {
-      border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #f8fafc;
-    }
-    .mini-box h4 { margin: 0 0 6px; font-size: 15px; color: #0f172a; }
-    .mini-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .tag {
-      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
-      margin-right: 4px;
-    }
-    .t-green { background: var(--green-bg); color: var(--green); }
-    .t-red { background: var(--red-bg); color: var(--red); }
-    .t-blue { background: var(--blue-bg); color: var(--blue); }
-    .t-amber { background: var(--amber-bg); color: var(--amber); }
-    .t-purple { background: var(--purple-bg); color: var(--purple); }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
-    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
-    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
-    .step {
-      border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 10px;
-      padding: 12px 14px; background: #fff;
-    }
-    .step .time { font-size: 12px; font-weight: 800; color: var(--blue); text-transform: uppercase; }
-    .step h4 { margin: 4px 0 6px; font-size: 15px; }
-    .step p { margin: 0; font-size: 13px; color: var(--muted); }
-    code {
-      background: #e2e8f0; padding: 2px 6px; border-radius: 5px;
-      font-family: Consolas, Menlo, monospace; font-size: 13px; color: #0f172a;
-    }
-    .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
-    @media print {
-      body { background: #fff; font-size: 13px; }
-      section.card { box-shadow: none; break-inside: avoid; }
-    }
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 600px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .c-green { background: var(--green-bg); color: var(--green); }
+    .c-red { background: var(--red-bg); color: var(--red); }
+    .c-amber { background: var(--amber-bg); color: var(--amber); }
+    .c-blue { background: var(--blue-bg); color: var(--blue); }
+    .c-gray { background: #e2e8f0; color: #334155; }
+    code { background: #f1f5f9; padding: 1px 6px; border-radius: 5px; font-size: 13px; font-family: Consolas, monospace; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <h1>ShareMarketApp — Plain-English User Guide</h1>
-      <p>Think of this utility as a <strong>flight simulator for the Indian stock market (NSE)</strong>. It scans up to <strong>500 stocks (Nifty 500)</strong>, runs your trading strategies side-by-side, pretends to buy and sell with virtual money (default <strong>₹1,00,000</strong>), deducts realistic Zerodha-style brokerage &amp; taxes, and shows you which strategy truly makes money — all <strong>without risking ₹1 of real money</strong>.</p>
+      <h1>ShareMarketApp — Laptop Dashboard Guide</h1>
+      <p>Complete plain-English walkthrough of every single tab (all 8), button, column, status, dropdown, setting, and strategy on your laptop dashboard — so you understand every tiny detail.</p>
       <div class="badge-row">
-        <span class="badge">Paper Trading Only (100% Safe)</span>
-        <span class="badge">Default Universe: Nifty 500</span>
-        <span class="badge">Long &amp; Short Intraday + Swing</span>
-        <span class="badge">Free Official NSE MCP + Yahoo 5m</span>
-        <span class="badge">Local SQLite Database</span>
+        <span class="badge">PAPER ONLY (Zero Risk)</span>
+        <span class="badge">8 Full Tabs</span>
+        <span class="badge">6 Intraday + 1 Swing</span>
+        <span class="badge">MIS Leverage Option (1× Default)</span>
+        <span class="badge">Honest NSE Charges</span>
       </div>
     </div>
   </header>
 
   <main class="container">
     <nav class="toc">
-      <h2>Quick Navigation</h2>
+      <h2>Jump to Any Section</h2>
       <div class="toc-grid">
-        <a href="#how-it-works">1. What This App Actually Does</a>
-        <a href="#daily-routine">2. Your Simple Daily &amp; Weekly Routine</a>
-        <a href="#data-source">3. Live Data, Free NSE MCP &amp; Nifty 500</a>
-        <a href="#strategies">4. The 5 Strategies Explained Simply</a>
-        <a href="#tabs">5. Tab-by-Tab Walkthrough (All 7 Tabs)</a>
-        <a href="#capital-fees">6. Capital, Risk &amp; Real NSE Charges</a>
-        <a href="#glossary">7. Plain-English Glossary</a>
-        <a href="#faq">8. Files, Launch &amp; FAQ</a>
+        <a href="#start">0. Two Ways to Open on Laptop</a>
+        <a href="#topbar">1. Top Command Bar</a>
+        <a href="#tab1">2. Tab 1: Live Scanner</a>
+        <a href="#tab2">3. Tab 2: Paper Trades</a>
+        <a href="#tab3">4. Tab 3: EOD Summary</a>
+        <a href="#tab4">5. Tab 4: Weekly &amp; Monthly</a>
+        <a href="#tab5">6. Tab 5: Backtest (1M / 2M)</a>
+        <a href="#tab6">7. Tab 6: Improvement Lab</a>
+        <a href="#tab7">8. Tab 7: Long-Term / Swing</a>
+        <a href="#tab8">9. Tab 8: Settings &amp; MCP</a>
+        <a href="#glossary">10. Simple Glossary &amp; Rules</a>
       </div>
     </nav>
 
-    <!-- SECTION 1 -->
-    <section class="card" id="how-it-works">
-      <h2>1. What This App Actually Does (In 30 Seconds)</h2>
-      <p>Earlier, you had <strong>three separate folders of Python scripts</strong> created with ChatGPT, Claude, and Gemini. Each one had good ideas — but also broken paths, duplicated files, missing fees, or used daily data instead of true intraday data.</p>
-      <p><strong>ShareMarketApp</strong> combines the <strong>best parts of all three</strong> into one clean web application on your PC at <code>http://localhost:5055</code>:</p>
-      <div class="grid-2">
-        <div class="mini-box">
-          <h4>1. Scans Nifty 500 Automatically</h4>
-          <p>Downloads live prices and 5-minute charts for 500 major Indian companies (Nifty 500) so you never miss strong mid-cap or large-cap movers.</p>
-        </div>
-        <div class="mini-box">
-          <h4>2. Runs 4 Intraday Strategies Side-by-Side</h4>
-          <p>Instead of guessing which formula is best, all 4 compete in an "arena" with their own ₹1,00,000 virtual wallet — making it crystal clear which strategy actually wins.</p>
-        </div>
-        <div class="mini-box">
-          <h4>3. Pretends to Trade Automatically</h4>
-          <p>Watches prices automatically, triggers Buy (<strong>LONG</strong>) or Short-Sell (<strong>SHORT</strong>), manages Stop-Loss, locks half-profit at Target 1, trails winners, and closes everything at <strong>3:15 PM IST</strong>.</p>
-        </div>
-        <div class="mini-box">
-          <h4>4. Keeps Honest Records &amp; Weekly Reviews</h4>
-          <p>Saves every scan, trade, fee, and slippage cost into a local SQLite database file on your PC, builds Daily/Weekly/Monthly charts, and gives you an <strong>Improvement Lab</strong> to write weekly learnings.</p>
-        </div>
+    <!-- 0. HOW TO OPEN -->
+    <section class="card" id="start">
+      <h2 class="sec-title">0. Two Ways to Open on Your Laptop</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Launcher</th><th>URL</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td><b><code>Open_ShareMarket_Dashboard.bat</code></b> *(recommended daily)*</td><td><code>https://sharemarket.local</code></td><td>Automatically pulls the newest GitHub trades and opens the 8-tab IIS mirror. Runs with <b>Auto-Engine OFF</b> so it never clashes with GitHub's cloud robot.</td></tr>
+            <tr><td><b><code>run_app.bat</code></b></td><td><code>http://localhost:5055</code></td><td>Direct local app mode for running fresh backtests, manual replays, or swing scans straight against your local database.</td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="callout good">
-        <strong>Zero real money is ever touched.</strong> This app never connects to your Zerodha order placement system. It only simulates ("paper trades") entries and exits so you can prove a strategy works <em>before</em> ever thinking about real money.
+        <b>Tip:</b> After any code update on your laptop, run PowerShell as Administrator once: <code>powershell -ExecutionPolicy Bypass -File E:\ShareMarketApp\setup_iis.ps1</code> to update <code>https://sharemarket.local</code>.
       </div>
     </section>
 
-    <!-- SECTION 2 -->
-    <section class="card" id="daily-routine">
-      <h2>2. Your Simple Daily &amp; Weekly Routine</h2>
-      <p>Because you work a software job and trade part-time, this app is designed to need only a few minutes a day:</p>
-      <div class="timeline">
-        <div class="step">
-          <div class="time">Step 1 • ~9:15–9:45 AM</div>
-          <h4>Launch the App</h4>
-          <p>Double-click <code>run_app.bat</code> in <code>E:\ShareMarketApp</code>. Your browser opens automatically and the background engine wakes up.</p>
-        </div>
-        <div class="step">
-          <div class="time">Step 2 • 9:30–11:30 AM</div>
-          <h4>Auto Scan &amp; Trade</h4>
-          <p>The app scans Nifty 500 during live hours, picks top setups, and queues paper trades automatically. After <strong>11:30 AM</strong>, it stops taking <em>new</em> trades (to avoid midday chop).</p>
-        </div>
-        <div class="step">
-          <div class="time">Step 3 • 3:15 PM IST</div>
-          <h4>Auto Square-Off</h4>
-          <p>Any trade still open is automatically closed at 3:15 PM (just like real intraday MIS brokers do before market close at 3:30 PM).</p>
-        </div>
-        <div class="step">
-          <div class="time">Step 4 • Evening</div>
-          <h4>Check EOD Summary</h4>
-          <p>Open the <strong>EOD Summary</strong> tab to see Net P&amp;L after brokerage, taxes, and slippage across every strategy.</p>
-        </div>
-        <div class="step">
-          <div class="time">Step 5 • Weekend</div>
-          <h4>Review &amp; Improve</h4>
-          <p>Open <strong>Weekly &amp; Monthly</strong> + <strong>Improvement Lab</strong>, click <em>Snapshot Current Week Metrics</em>, export Markdown, and review it with me to tune next week's rules.</p>
-        </div>
-      </div>
-      <div class="callout">
-        <strong>Testing on a weekend or after market close?</strong> You don't have to wait until Monday! Click <strong>Replay Latest Session (Test)</strong> in the <em>Live Scanner</em> tab. It pulls the most recent completed trading day's real 5-minute prices, pretends it is 10:15 AM, picks stocks with <em>zero cheating/peeking ahead</em>, and replays every candle through 3:15 PM.
+    <!-- 1. TOP BAR -->
+    <section class="card" id="topbar">
+      <h2 class="sec-title">1. Top Command Bar (Always Visible)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip c-amber">PAPER ONLY</span></td><td>Safety reminder: virtual money only — no real broker orders are ever placed.</td></tr>
+            <tr><td><b>Status subtitle</b></td><td>Shows if running in <i>GitHub Mirror Mode</i> (IIS) or live local engine mode, plus latest message.</td></tr>
+            <tr><td><b>Market badge</b></td><td><code>MARKET OPEN</code> (Mon–Fri 9:15 AM–3:30 PM IST) or <code>MARKET CLOSED</code>.</td></tr>
+            <tr><td><b>NIFTY 50 badge</b></td><td>Shows Nifty index price and % change from yesterday (your market "weather report").</td></tr>
+            <tr><td><b>Provider badge</b></td><td>Which free data feed is active (<code>NSE_MCP_YAHOO</code>, <code>YAHOO_ONLY</code>, or optional <code>KITE_CONNECT</code>).</td></tr>
+            <tr><td><b>Capital (₹) + Apply</b></td><td>Quick shortcut to change your virtual capital (minimum ₹1,000) for all new scans &amp; backtests.</td></tr>
+            <tr><td><b>? Guide</b></td><td>Opens this plain-English guide in a new browser tab.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- SECTION 3 -->
-    <section class="card" id="data-source">
-      <h2>3. Live Data, Free NSE MCP &amp; Nifty 500 Universe</h2>
-      <h3>Why are we using Official NSE MCP + Yahoo Finance instead of Zerodha right now?</h3>
+    <!-- 2. LIVE SCANNER -->
+    <section class="card" id="tab1">
+      <h2 class="sec-title">2. Tab 1: Live Scanner</h2>
+      <h3>Buttons &amp; Dropdown</h3>
       <ul>
-        <li><strong>Zerodha Kite Free Plan (₹0/month)</strong> only allows placing orders and viewing your holdings — it <em>blocks</em> live stock prices and historical candles.</li>
-        <li><strong>Zerodha Kite Connect Paid Plan (₹500/month)</strong> is required if you want live tick feeds from Zerodha (free only if your account pays ≥₹500/month in brokerage).</li>
-        <li><strong>Our Default Free Stack (₹0/month, no login needed):</strong>
-          <ul>
-            <li><strong>Official NSE MCP</strong> (<code>https://mcp.nseindia.in/cmmkt/mcp</code>) — India's official free live market snapshot service (we tested it live and it exposes <strong>18 tools</strong> including <code>cm_get_stock_quote</code> and <code>cm_get_index_quote</code>).</li>
-            <li><strong>Yahoo Finance 5-minute &amp; Daily charts</strong> — fills in the historical candles needed to calculate VWAP, Opening Range, Moving Averages, RSI, and ATR accurately in IST timezone.</li>
-          </ul>
-        </li>
+        <li><b>Scan Live Market:</b> Scans the chosen stock universe right now and generates fresh signals.</li>
+        <li><b>Replay Latest Session (Test):</b> Practice button — replays the most recent completed NSE day from 10:15 AM through 3:15 PM (marks trades as demo/replay so they stay separate from live cloud trades).</li>
+        <li><b>Test Data / MCP Feed:</b> Checks whether NSE / Yahoo Finance feeds are responding properly.</li>
+        <li><b>Strategy Filter dropdown:</b> View <code>All Strategies</code> or focus on 1 strategy (<code>Unified Pro</code>, <code>ChatGPT V2</code>, <code>Claude Top-5</code>, <code>ORB + VWAP Pro</code>, <code>Stocks-in-Play + NR7</code>, <code>Adaptive Brain</code>).</li>
       </ul>
-      <p>If you ever buy Zerodha's ₹500/mo Connect Plan later, simply open <strong>Settings &amp; MCP</strong>, switch the dropdown to <em>Zerodha Kite Connect</em>, paste your API key and daily token, and click Save.</p>
-
-      <h3>What stocks are scanned? (Now Upgraded to Nifty 500!)</h3>
-      <ul>
-        <li><strong>Nifty 500 (Default):</strong> The top 500 NSE-listed companies across large-cap, mid-cap, and liquid small-cap sectors. Loaded directly from NSE's official CSV list and cached in your local SQLite database for speed.</li>
-        <li><strong>Nifty 50 (Option in Settings):</strong> Only the 50 largest Indian companies — faster, fewer big-swing mid-caps.</li>
-        <li><strong>High-Liquid 52 F&amp;O (Option in Settings):</strong> Fastest scan (~5–10 seconds), ideal when quickly checking the market on slow internet.</li>
-      </ul>
-      <p><em>Tip:</em> Scanning all 500 stocks takes roughly 30–60 seconds depending on your internet speed. Watch the top-left status bar — it shows live progress like <code>Scanning 225/500 (NIFTY500)…</code>.</p>
-    </section>
-
-    <!-- SECTION 4 -->
-    <section class="card" id="strategies">
-      <h2>4. The 5 Strategies Explained Simply</h2>
-      <p>All four intraday strategies support <strong>both directions</strong>: <span class="tag t-green">LONG</span> (buy when rising, sell higher) and <span class="tag t-red">SHORT</span> (sell first when falling, buy back lower).</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Strategy Name</th>
-            <th>Where It Came From</th>
-            <th>How It Picks Stocks (Plain English)</th>
-            <th>How It Exits</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Unified Pro</strong><br/><span class="tag t-blue">Best-of-All</span></td>
-            <td>Combines best rules from ChatGPT + Claude + Gemini + research</td>
-            <td>Looks for stocks moving cleanly with strong volume, aligned moving averages (9/20/50), on the right side of the day's average price (VWAP), freshly breaking out of the opening range, matching the Nifty 50 direction, and <em>subtracts penalty points</em> if the stock already ran too far.</td>
-            <td>Sells <strong>50% at 1R profit</strong> (moves Stop-Loss to breakeven so you can't lose!) and lets the other 50% ride using a <strong>Chandelier trailing stop</strong>.</td>
-          </tr>
-          <tr>
-            <td><strong>ChatGPT V2</strong><br/><span class="tag t-purple">Anti-Chase</span></td>
-            <td>Upgraded port of your <code>D:\ChatGPTShare</code> script</td>
-            <td>Scores recent momentum (5m, 15m, 30m), volume surge, trend alignment, and breakout freshness. Strongly avoids "chasing" stocks that are already overextended. Now works for both Long and Short!</td>
-            <td>Fixed <strong>1.8R target</strong> (aims to make ₹1.80 for every ₹1.00 risked) or Stop-Loss.</td>
-          </tr>
-          <tr>
-            <td><strong>Claude Top-5</strong><br/><span class="tag t-amber">Equal Weight</span></td>
-            <td>Upgraded port of your <code>D:\ClaudeScript</code> Top-5</td>
-            <td>Checklist scoring: above/below VWAP, high volume, opening range break, EMA 9 vs 20, opening gap, and healthy RSI. <strong>Fixed bug:</strong> breaks ties fairly using volume &amp; momentum instead of random alphabetical order. Splits capital equally across Top 5.</td>
-            <td>Sells <strong>50% at 1R profit</strong>, trails the remaining 50% with a 3×ATR Chandelier trailing stop.</td>
-          </tr>
-          <tr>
-            <td><strong>ORB + VWAP Pro</strong><br/><span class="tag t-green">Research Backed</span></td>
-            <td>Market-proven Indian intraday setup</td>
-            <td>Ignores boring tiny opening ranges (&lt;0.25%) and dangerously huge ones (&gt;3.5%). Enters only on a clean opening-range break strictly on the right side of VWAP with strong volume.</td>
-            <td>Tighter hybrid stop-loss (mid-range/VWAP). Books <strong>50% at 1.5R</strong> and trails the remainder toward 2R+.</td>
-          </tr>
-          <tr>
-            <td><strong>Long-Term / Swing</strong><br/><span class="tag t-blue">Separate Tab</span></td>
-            <td>Port of Claude's <code>nse_stock_screener.py</code></td>
-            <td>Uses <strong>1 full year of daily charts</strong> (not intraday). Looks for strong stocks above their 50- and 200-day averages, Golden Cross, MACD bullish turn, ADX trend strength, healthy RSI (40–65), near 52-week highs, and beating Nifty 50 over 1 &amp; 3 months.</td>
-            <td><strong>Watchlist only</strong> right now (does not auto-trade intraday), giving suggested Stop-Loss (1.5×ATR) and Target (3×ATR).</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- SECTION 5 -->
-    <section class="card" id="tabs">
-      <h2>5. Tab-by-Tab Walkthrough (Every Tab &amp; Button)</h2>
-
-      <h3>Top Bar (Always Visible)</h3>
-      <ul>
-        <li><strong>MARKET CLOSED / NSE LIVE pill:</strong> Shows whether the NSE stock market (Mon–Fri, 9:15 AM – 3:30 PM IST) is currently open.</li>
-        <li><strong>NIFTY 50 badge:</strong> Shows India's main index level and % move today so you know if the overall market is rising or falling.</li>
-        <li><strong>Feed badge:</strong> Shows your active data source and universe (e.g., <code>Feed: NSE MCP + Yahoo 5m • NIFTY500</code>).</li>
-        <li><strong>Capital (₹) box + Apply:</strong> Change your investment amount anytime (e.g. from <code>100000</code> to <code>50000</code> or <code>250000</code>). All future scans, position sizes, and replays immediately use the new amount!</li>
-        <li><strong>? Guide button:</strong> Opens this exact plain-English manual in a new tab.</li>
-      </ul>
-
-      <h3>Tab 1: Live Scanner</h3>
-      <p>Your main morning dashboard showing the best trading candidates right now.</p>
-      <ul>
-        <li><strong>Scan Live Market:</strong> Scans your selected universe (Nifty 500 by default) across all active strategies. If market is open and before 11:30 AM, top picks are auto-queued into Paper Trades.</li>
-        <li><strong>Replay Latest Session (Test):</strong> Safe simulator — runs the most recent completed trading day from 10:15 AM to 3:15 PM so you can test strategies and populate charts anytime (even on weekends).</li>
-        <li><strong>Test Data / MCP Feed:</strong> Checks whether Official NSE MCP (or optional Zerodha Kite) is reachable and healthy.</li>
-        <li><strong>Strategy filter dropdown:</strong> View signals from all strategies or zoom into just one.</li>
-        <li><strong>Queue button (per row):</strong> Manually send any specific signal into the paper-trading engine.</li>
-        <li><strong>Table columns explained:</strong> <em>Trigger</em> = price where the trade actually enters; <em>Stop-Loss</em> = safety exit if it goes wrong; <em>Target 1 / T2</em> = profit booking levels; <em>RVOL</em> = how unusually busy today's volume is (2.0x = double normal activity); <em>VWAP %</em> = how far price is from today's average traded price; <em>Qty (Alloc)</em> = exact share count and rupee value sized to your capital.</li>
-      </ul>
-
-      <h3>Tab 2: Paper Trades</h3>
-      <p>Shows the live "arena" where all 4 strategies compete automatically.</p>
-      <ul>
-        <li><strong>Strategy Arena Cards (top):</strong> One card per strategy showing Net P&amp;L, Win Rate, Profit Factor, Long vs Short count, total Fees paid, and Available vs Total Capital.</li>
-        <li><strong>Refresh Live Triggers &amp; SL:</strong> Immediately fetches latest prices and checks if any pending order triggered, hit SL, hit Target 1, or trailed out.</li>
-        <li><strong>Square-Off All Active:</strong> Emergency/manual button that cancels pending orders and closes all open positions at current market prices.</li>
-        <li><strong>Export CSV:</strong> Downloads every trade ever recorded into Excel/CSV format.</li>
-        <li><strong>Status labels:</strong>
-          <span class="tag t-amber">PENDING_TRIGGER</span> waiting for price to reach Trigger;
-          <span class="tag t-blue">OPEN</span> trade is active;
-          <span class="tag t-blue">PARTIAL_OPEN</span> half profit already booked, trailing remaining half;
-          <span class="tag">CLOSED_TARGET</span> hit target;
-          <span class="tag">CLOSED_TRAIL</span> exited on trailing stop;
-          <span class="tag t-red">CLOSED_SL</span> stopped out;
-          <span class="tag">CLOSED_EOD</span> auto-closed at 3:15 PM;
-          <span class="tag">EXPIRED</span> trigger never reached.
-        </li>
-      </ul>
-
-      <h3>Tab 3: EOD Summary (End-of-Day Report)</h3>
-      <p>Your single-page daily report card showing exact profit/loss for any date.</p>
-      <ul>
-        <li>Pick a date (or click <strong>Jump to Latest Active Day</strong>) to see: <strong>Net P&amp;L</strong> (real takeaway profit/loss), <strong>Gross P&amp;L</strong> (before costs), <strong>Charges &amp; Slippage</strong>, and <strong>Win Rate</strong>.</li>
-        <li>Includes a strategy-by-strategy comparison table and the full transaction-by-transaction ledger for that day.</li>
-      </ul>
-
-      <h3>Tab 4: Weekly &amp; Monthly</h3>
-      <p>Big-picture performance analytics with interactive charts.</p>
-      <ul>
-        <li>Switch easily between <strong>Today</strong>, <strong>This Week (7d)</strong>, <strong>This Month (30d)</strong>, and <strong>All Time</strong> — and filter by any single strategy.</li>
-        <li><strong>4 Interactive Charts:</strong>
-          <ol>
-            <li><em>Cumulative Net P&amp;L Curve</em> — is your virtual account growing over time?</li>
-            <li><em>Daily Net P&amp;L Bars</em> — green profit days vs red loss days.</li>
-            <li><em>Strategy Comparison</em> — which strategy is beating the others after real charges?</li>
-            <li><em>Long vs Short Performance</em> — are your Buy setups or Short-Sell setups working better?</li>
-          </ol>
-        </li>
-        <li>Also lists your <strong>Top 5 Best Trades</strong> and <strong>Top 5 Worst Trades</strong> so you can spot patterns quickly.</li>
-      </ul>
-
-      <h3>Tab 5: Improvement Lab</h3>
-      <p>Your weekly engineering notebook for making the system smarter every weekend.</p>
-      <ul>
-        <li>Click <strong>+ Log Weekly Improvement</strong> to record what you noticed, why a change should help (Hypothesis), the exact rule to test (Action Item), and the result after testing (Outcome).</li>
-        <li>Click <strong>Snapshot Current Week Metrics</strong> to automatically paste this week's live Net P&amp;L, Win Rate, Avg R, Fees, and Long/Short split into your note.</li>
-        <li>Track each idea through <code>OPEN → TESTING → ADOPTED / REJECTED</code>.</li>
-        <li>Click <strong>Export Markdown (.md)</strong> to download a neat summary file you can paste into our next chat for a structured weekly strategy review!</li>
-      </ul>
-
-      <h3>Tab 6: Long-Term / Swing</h3>
-      <p>Foundation for Phase 2 (positional/multi-week investing).</p>
-      <ul>
-        <li>Click <strong>Run Long-Term / Swing Scan (Daily 1Y)</strong> to analyze 1-year daily charts across your selected universe (Nifty 500 by default).</li>
-        <li>Ranks stocks out of 100 based on long-term trend, momentum, volume, relative strength vs Nifty 50, and closeness to 52-week highs.</li>
-      </ul>
-
-      <h3>Tab 7: Settings &amp; MCP</h3>
-      <p>Every important knob in one safe page (saved directly into SQLite — persists across restarts):</p>
-      <ul>
-        <li><strong>Capital &amp; Risk:</strong> Total Capital (₹), Risk Per Trade (%) — default <code>1%</code> (₹1,000 max planned risk on ₹1L), Max Allocation/Trade (%) — default <code>20%</code>, Max Positions/Strategy — default <code>5</code>.</li>
-        <li><strong>Strategy Guardrails:</strong> ORB Window (<code>15 min</code> early vs <code>30 min</code> calmer), Min RVOL, Min/Max ORB Width %, Entry Cutoff (<code>11:30</code>), Auto Square-Off (<code>15:15</code>).</li>
-        <li><strong>Direction &amp; Cost Switches:</strong> Turn <em>LONG</em>, <em>SHORT</em>, <em>NSE Charges + Slippage</em>, or <em>Auto Engine</em> on/off independently.</li>
-        <li><strong>Universe:</strong> Choose <code>NIFTY500</code> (default), <code>NIFTY50</code>, or <code>HIGH_LIQUID_50</code>.</li>
-        <li><strong>Data Provider / MCP:</strong> Default is Free Official NSE MCP + Yahoo 5m; optional Zerodha Kite Connect fields sit ready if you ever subscribe to the paid ₹500/mo API plan.</li>
-      </ul>
-    </section>
-
-    <!-- SECTION 6 -->
-    <section class="card" id="capital-fees">
-      <h2>6. Capital, Risk &amp; Real NSE Charges (Why This Matters)</h2>
-      <p>Many beginner paper-trading apps lie to you because they forget taxes and execution slippage. A trade that looks like <strong>+₹130 gross profit</strong> can actually be a <strong>−₹200 net loss</strong> after real Indian charges!</p>
-      <div class="callout warn">
-        <strong>Example from our real test replay of 24 Dec 2026:</strong><br/>
-        Gross P&amp;L across 16 closed trades = <strong>+₹130.13</strong> &nbsp;|&nbsp;
-        NSE Brokerage + Taxes = <strong>₹330.64</strong> &nbsp;|&nbsp;
-        Estimated Slippage = <strong>₹312.00</strong> &nbsp;|&nbsp;
-        <strong>Real Net P&amp;L = −₹200.51</strong>
+      <h3>4 Top KPI Cards</h3>
+      <p><b>Active Capital</b> (subtitle shows risk%, max allocation%, and <code>1× Cash</code> or <code>5× MIS</code>) • <b>Today Net P&amp;L</b> (after fees, with Gross &amp; Fees underneath) • <b>Signals Found</b> • <b>Live Positions</b> (<code>Open / Pending</code> + market regime).</p>
+      <h3>Signal Table Columns (All 15)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column</th><th>Simple Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Strategy</b></td><td>Which rule set found the stock.</td></tr>
+            <tr><td><b>Symbol</b></td><td>Stock code on NSE (e.g., <code>DRREDDY</code>, <code>GRASIM</code>).</td></tr>
+            <tr><td><b>Side</b></td><td><span class="chip c-green">LONG</span> (buy, hope it rises) or <span class="chip c-red">SHORT</span> (sell first, hope it falls).</td></tr>
+            <tr><td><b>Score</b></td><td>Strength rating from <code>0</code> to <code>100</code>. Higher = better setup.</td></tr>
+            <tr><td><b>Setup</b></td><td>Short tag for the entry style (e.g., <code>ORB_VWAP_ALIGNED</code>, <code>FRESH_BREAKOUT</code>, <code>WAIT_BREAKOUT</code>, <code>SIP_NR4</code>, <code>CONSENSUS_4</code>).</td></tr>
+            <tr><td><b>LTP</b></td><td>Last Traded Price when scanned.</td></tr>
+            <tr><td><b>Trigger</b></td><td>Price the stock <b>must touch</b> to enter the trade (before 11:30 AM cutoff).</td></tr>
+            <tr><td><b>Stop-Loss</b></td><td>Automatic safety exit price to limit loss if the trade fails.</td></tr>
+            <tr><td><b>Target 1 / T2</b></td><td>First profit-booking target / stretch target.</td></tr>
+            <tr><td><b>RVOL</b></td><td>Relative Volume (today's activity vs normal: <code>1.2x+</code> = busy, <code>2x+</code> = strong interest).</td></tr>
+            <tr><td><b>VWAP %</b></td><td>How far price is above (+) or below (−) today's average traded price (VWAP). Large numbers (&gt;1.5%) mean the stock may already be stretched/chasing.</td></tr>
+            <tr><td><b>Qty (Alloc)</b></td><td>Shares to trade and total notional ₹ value (respecting capital, allocation%, leverage, and 1% risk cap).</td></tr>
+            <tr><td><b>News Risk</b></td><td>48-hour Google News check (filtered so only headlines that actually mention the stock count!): <span class="chip c-green">✓ CLEAR</span>, <span class="chip c-amber">● WATCH</span>, <span class="chip c-red">⚠ RED</span>. Hover/click to read the exact headline!</td></tr>
+            <tr><td><b>Reasons</b></td><td>Plain checklist of why the stock passed the filter.</td></tr>
+            <tr><td><b>Action</b></td><td>Button to inspect or manually queue the signal into Paper Trades.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p>Here is what our fee calculator deducts on every simulated intraday equity trade (matching typical Indian discount brokers like Zerodha):</p>
-      <ul>
-        <li><strong>Brokerage:</strong> Lower of ₹20 or 0.03% per buy/sell order.</li>
-        <li><strong>STT (Securities Transaction Tax):</strong> 0.025% on the sell side only (works accurately for both Long and Short!).</li>
-        <li><strong>NSE Exchange Transaction Fee:</strong> 0.00307% on total turnover.</li>
-        <li><strong>SEBI Turnover Charge:</strong> 0.0001% (₹10 per crore).</li>
-        <li><strong>Stamp Duty:</strong> 0.003% on the buy side only.</li>
-        <li><strong>GST:</strong> 18% on (Brokerage + Exchange Fee + SEBI Fee).</li>
-        <li><strong>Slippage (editable, default 0.05% each side):</strong> Simulates getting a slightly worse real-world fill price than the exact chart number.</li>
-      </ul>
-      <p>You can toggle charges on/off inside <strong>Settings &amp; MCP</strong>, though keeping them <strong>ON</strong> gives you realistic expectations before ever putting real money at risk.</p>
     </section>
 
-    <!-- SECTION 7 -->
+    <!-- 3. PAPER TRADES -->
+    <section class="card" id="tab2">
+      <h2 class="sec-title">3. Tab 2: Paper Trades</h2>
+      <p>The red/blue number badge on the tab title shows how many trades are currently open or waiting.</p>
+      <h3>Buttons &amp; Dropdowns</h3>
+      <ul>
+        <li><b>Refresh Live Triggers &amp; SL:</b> Checks latest prices and updates open/pending trades immediately.</li>
+        <li><b>Square-Off All Active:</b> Emergency button — closes all currently active paper trades at latest price.</li>
+        <li><b>Export CSV:</b> Downloads the trade ledger to Excel / Google Sheets.</li>
+        <li><b>Strategy Filter dropdown:</b> All Strategies or any single strategy.</li>
+        <li><b>Status Filter dropdown:</b> <code>PENDING_TRIGGER</code> (waiting), <code>OPEN</code> (live), <code>PARTIAL_OPEN</code> (half profit booked, trailing stop active), <code>CLOSED_TARGET</code>, <code>CLOSED_TRAIL</code>, <code>CLOSED_SL</code>, <code>CLOSED_EOD</code> (3:15 PM close), <code>EXPIRED</code> (trigger never hit by 11:30 AM).</li>
+      </ul>
+      <h3>Arena Cards (Middle Section)</h3>
+      <p>One mini scoreboard card per strategy showing its live Net P&amp;L, Win Rate, Open/Closed count, Deployed ₹, and Available ₹.</p>
+      <h3>Ledger Table Columns (All 16)</h3>
+      <p><code>Date</code> • <code>Strategy</code> • <code>Symbol</code> • <code>Side</code> • <code>Status</code> • <code>Trigger</code> • <code>Entry (Time)</code> (fill price incl. 0.05% slippage) • <code>SL (Curr)</code> (moves up/down if trailing!) • <code>Target 1</code> • <code>Qty (Rem)</code> (original qty / remaining shares) • <code>Exit (Time)</code> • <code>Gross</code> • <code>Fees</code> • <code>Net P&amp;L</code> • <code>R</code> (risk multiple) • <code>Reason</code>.</p>
+    </section>
+
+    <!-- 4. EOD SUMMARY -->
+    <section class="card" id="tab3">
+      <h2 class="sec-title">4. Tab 3: EOD Summary (End-of-Day Report)</h2>
+      <ul>
+        <li><b>Session Date picker + Load Summary:</b> Pick any past trading date to see that exact day's report.</li>
+        <li><b>Jump to Latest Active Day:</b> Automatically selects the newest day that has trades.</li>
+        <li><b>KPI Cards:</b> Total Net P&amp;L, Win Rate, Gross P&amp;L, Fees &amp; Slippage for that day.</li>
+        <li><b>Strategy Arena Breakdown:</b> Compares every strategy side-by-side. Note: <code>Trades (C/O/P)</code> means <b>C</b>losed / <b>O</b>pen / <b>P</b>ending; <code>Long / Short</code> splits upward vs downward bets.</li>
+        <li><b>Transaction Details:</b> Every individual stock bought/sold on the chosen day with exact entry → exit and reason.</li>
+      </ul>
+    </section>
+
+    <!-- 5. WEEKLY & MONTHLY -->
+    <section class="card" id="tab4">
+      <h2 class="sec-title">5. Tab 4: Weekly &amp; Monthly Reports</h2>
+      <ul>
+        <li><b>Period buttons:</b> <code>Today</code>, <code>This Week (7d)</code>, <code>This Month (30d)</code>, <code>All Time</code>.</li>
+        <li><b>Strategy Filter dropdown:</b> View all strategies combined or inspect one strategy's curve alone.</li>
+        <li><b>4 Charts:</b> <b>Cumulative Net P&amp;L Curve</b> (total growth over time) • <b>Daily Net P&amp;L</b> (green/red day bars) • <b>Strategy Comparison</b> (who won/lost most) • <b>Long vs Short Performance</b> (are upward or downward trades making the money?).</li>
+        <li><b>Top 5 Best / Worst Trades:</b> Shows your biggest winners and biggest mistakes so you can spot patterns quickly.</li>
+      </ul>
+    </section>
+
+    <!-- 6. BACKTEST -->
+    <section class="card" id="tab5">
+      <h2 class="sec-title">6. Tab 5: Backtest (1M / 2M Time Machine)</h2>
+      <p>Tests every strategy on past 5-minute data <b>strictly separate from your live paper trades</b> (zero fake "peeking into the future", conservative stop-loss-first rule, realistic gap-through fills, full NSE fees + slippage).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dropdown / Button</th><th>Options &amp; Plain Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Days</b></td><td><code>Last 1 Week (~5d)</code> • <code>Last 1 Month (~22d)</code> • <code>Last 2 Months Max (~40d — Yahoo free limit)</code>.</td></tr>
+            <tr><td><b>Universe</b></td><td><code>High-Liquid 52 F&amp;O</code> (fast ~15s) • <code>Nifty 50</code> (~15s — <b>recommended</b>) • <code>Nifty 500</code> (~1–2 min, noisier/harder).</td></tr>
+            <tr><td><b>Signal Time</b></td><td><code>09:45</code>, <code>10:00</code>, <code>10:15</code> (standard), <code>10:30</code>, or <code>Full-Day Candle-by-Candle</code> (checks every 5m bar from 09:30–11:30).</td></tr>
+            <tr><td><b>Run Backtest</b></td><td>Runs the test and saves it permanently into history with notes (including <code>Lev 1x</code> or <code>Lev 5x</code>!).</td></tr>
+            <tr><td><b>Saved Runs…</b></td><td>Re-open any past backtest (like Run #10) instantly without re-running it.</td></tr>
+            <tr><td><b>Send to Improvement Lab</b></td><td>Copies the backtest numbers straight into a new note in Tab 6.</td></tr>
+            <tr><td><b>Export CSV</b></td><td>Downloads every trade from that backtest run.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Key column to watch — <code>Max Drawdown</code>:</b> Biggest peak-to-valley temporary loss in ₹ during the test. Smaller = safer! Also check <b><code>Profit Factor</code></b> (want <b>&gt; 1.25</b>) and <b><code>Avg R</code></b> (want <b>positive</b>).</p>
+    </section>
+
+    <!-- 7. IMPROVEMENT LAB -->
+    <section class="card" id="tab6">
+      <h2 class="sec-title">7. Tab 6: Improvement Lab (Your Trading Journal)</h2>
+      <p>A built-in notebook to track ideas scientifically instead of guessing randomly.</p>
+      <ul>
+        <li><b>+ Log Weekly Improvement:</b> Write down an observation, hypothesis, and exact rule to test.</li>
+        <li><b>Snapshot Current Week Metrics:</b> Auto-fills this week's live numbers into your note.</li>
+        <li><b>Export Markdown (.md):</b> Downloads your journal cleanly.</li>
+        <li><b>Dropdowns inside the editor:</b> <code>Strategy</code> (which strategy), <code>Category</code> (<code>STRATEGY</code>, <code>RISK</code>, <code>EXECUTION</code>, <code>DATA</code>, <code>UI</code>, <code>PSYCHOLOGY</code>), <code>Priority</code> (<code>HIGH/MEDIUM/LOW</code>), <code>Status</code> (<code>OPEN</code> → <code>TESTING</code> → <code>ADOPTED</code> or <code>REJECTED</code>).</li>
+      </ul>
+    </section>
+
+    <!-- 8. LONG-TERM / SWING -->
+    <section class="card" id="tab7">
+      <h2 class="sec-title">8. Tab 7: Long-Term / Swing</h2>
+      <p>Separate from intraday! Click <b>Run Long-Term / Swing Scan (Daily 1Y)</b> to scan 1-year daily charts for multi-week investments (50/200-day moving average stack, Golden Cross, MACD, RSI, ADX, volume, and strength vs Nifty).</p>
+      <p><b>Columns:</b> <code>Symbol</code> • <code>Score</code> • <code>Tier</code> • <code>Close</code> (today's price) • <code>SL (1.5×ATR)</code> • <code>Target (3×ATR)</code> • <code>RSI(14)</code> (momentum, 50–70 healthy) • <code>Vol Ratio</code> • <code>1M %</code> &amp; <code>3M %</code> (past 1-month &amp; 3-month return) • <code>Factors</code> (reasons).</p>
+    </section>
+
+    <!-- 9. SETTINGS & MCP -->
+    <section class="card" id="tab8">
+      <h2 class="sec-title">9. Tab 8: Settings &amp; MCP (Control Panel)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setting</th><th>Current Safe Value</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Total Capital (₹)</b></td><td><code>100000</code></td><td>Virtual money available per strategy arena.</td></tr>
+            <tr><td><b>Risk Per Trade (%)</b></td><td><code>1.0%</code></td><td>Maximum planned loss per trade (<code>₹1,000</code> on ₹1L). <b>Keep this at 0.5%–1%!</b></td></tr>
+            <tr><td><b>Max Allocation / Trade (%)</b></td><td><code>50%</code></td><td>Max share of capital placed in 1 stock (50% = ₹50k per slot for Top-2).</td></tr>
+            <tr><td><b>Max Positions / Strategy</b></td><td><code>2</code></td><td>Only pick the 2 strongest stocks per day per strategy (avoids weak #4/#5 picks).</td></tr>
+            <tr><td><b>MIS Intraday Leverage (Margin)</b></td><td><span class="chip c-green">1× Cash</span> *(default)*</td><td>Simulate broker intraday margin (<code>1×</code>, <code>2×</code>, <code>3×</code>, <code>5× SEBI max</code>). Higher leverage increases buying power &amp; lowers % brokerage cap, <b>and our safety lock STILL enforces your 1% risk cap on every strategy (including Claude Top-5!)</b>. Keep at <b>1× Cash</b> until proven over 4–8 weeks.</td></tr>
+            <tr><td><b>ORB Window (Minutes)</b></td><td><code>15 min</code></td><td>First 15 min (9:15–9:30 AM) sets the Opening Range High &amp; Low. (30 min = calmer, fewer false breaks.)</td></tr>
+            <tr><td><b>Min Relative Volume (RVOL)</b></td><td><code>1.2x</code></td><td>Skips sleepy low-volume stocks.</td></tr>
+            <tr><td><b>Min / Max ORB Width (%)</b></td><td><code>0.25% / 3.5%</code></td><td>Skips super-flat choppy stocks (&lt;0.25%) and crazy wild stocks (&gt;3.5%).</td></tr>
+            <tr><td><b>Entry Cutoff / Auto Square-Off</b></td><td><code>11:30 / 15:15</code></td><td>No new entries after 11:30 AM; all open trades auto-close at 3:15 PM IST.</td></tr>
+            <tr><td><b>Scan / Monitor Interval (sec)</b></td><td><code>60 / 15</code></td><td>How often the <i>local</i> direct engine checks prices (ignored in IIS Mirror mode &amp; GitHub cloud).</td></tr>
+            <tr><td><b>Slippage per Side (%)</b></td><td><code>0.05%</code></td><td>Assumes fills are 0.05% slightly worse than ideal on buy and sell (honest real-world cost).</td></tr>
+            <tr><td><b>Stock Universe</b></td><td><code>NIFTY50</code></td><td><code>NIFTY50</code> (50 large stable companies — best tested), <code>HIGH_LIQUID_50</code> (52 active F&amp;O), or <code>NIFTY500</code> (broadest, noisier).</td></tr>
+            <tr><td><b>Primary Data Provider</b></td><td><code>NSE_MCP_YAHOO</code></td><td>Free official NSE feed + free Yahoo 5m fallback. Leave Zerodha Kite blank unless you buy the paid ₹500/mo API.</td></tr>
+            <tr><td><b>Checkboxes</b></td><td>All ON</td><td><code>Allow LONG</code> (up trades), <code>Allow SHORT</code> (down trades), <code>Deduct NSE Brokerage + Taxes + Slippage</code> (keep ON for honest P&amp;L!), <code>Auto Engine Enabled</code>.</td></tr>
+            <tr><td><b>Active Arena Strategies</b></td><td>All 6 ON</td><td>Check/uncheck which strategies run each day: <code>Unified Pro</code>, <code>ChatGPT V2</code>, <code>Claude Top-5</code>, <code>ORB + VWAP Pro</code>, <code>Stocks-in-Play + NR7</code>, <code>Adaptive Brain</code>.</td></tr>
+            <tr><td><b>Download DB Backup (.db)</b></td><td>Button</td><td>Saves a safe copy of your SQLite database file to your Downloads folder.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. GLOSSARY -->
     <section class="card" id="glossary">
-      <h2>7. Plain-English Glossary of Trading Terms</h2>
-      <table>
-        <thead>
-          <tr><th>Term</th><th>Simple Everyday Meaning</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>LONG</strong></td><td>You <strong>buy first</strong> expecting the stock price to go <strong>UP</strong>, then sell higher for profit.</td></tr>
-          <tr><td><strong>SHORT (MIS)</strong></td><td>You <strong>sell first</strong> expecting the stock price to go <strong>DOWN</strong>, then buy back cheaper the same day. Allowed in India only for intraday (MIS).</td></tr>
-          <tr><td><strong>ORB (Opening Range Breakout)</strong></td><td>The high and low price formed during the first 15 (or 30) minutes after 9:15 AM. Breaking above it hints at upward momentum; breaking below hints at downward momentum.</td></tr>
-          <tr><td><strong>VWAP</strong></td><td>The average price most traders actually paid today, weighted by volume. Above VWAP = buyers are in control. Below VWAP = sellers are in control.</td></tr>
-          <tr><td><strong>RVOL (Relative Volume)</strong></td><td>Compares today's trading activity against the last ~15 days at the same time of day. <code>2.0x</code> means twice as much activity as usual (often institutional interest).</td></tr>
-          <tr><td><strong>ATR (Average True Range)</strong></td><td>Measures how wildly a stock normally moves in rupees per candle. Used to set smarter, stock-appropriate Stop-Loss distances.</td></tr>
-          <tr><td><strong>RSI</strong></td><td>A 0–100 speedometer measuring whether a stock has strong momentum or is already exhausted/overstretched.</td></tr>
-          <tr><td><strong>Stop-Loss (SL)</strong></td><td>Your automatic seatbelt — closes the trade immediately if the price moves against you to cap your loss.</td></tr>
-          <tr><td><strong>Target 1 / Chandelier Trail</strong></td><td>A smart exit technique: lock in <strong>half your shares</strong> at a safe early profit (Target 1), move your Stop-Loss to breakeven, and let the other half ride upward until the price pulls back by <code>3 × ATR</code>.</td></tr>
-          <tr><td><strong>R-Multiple</strong></td><td>Profit or loss measured relative to the risk you took. <code>+1.8R</code> means you earned ₹1.80 for every ₹1.00 risked; <code>−1.0R</code> means a normal Stop-Loss hit.</td></tr>
-          <tr><td><strong>Profit Factor</strong></td><td>Total money won ÷ total money lost. Above <code>1.5</code> is healthy; below <code>1.0</code> means the strategy is losing money overall.</td></tr>
-          <tr><td><strong>Auto Square-Off</strong></td><td>Closing all open intraday positions automatically before market close (<code>3:15 PM IST</code>) so you never accidentally carry intraday trades overnight.</td></tr>
-        </tbody>
-      </table>
+      <h2 class="sec-title">10. Simple Glossary &amp; Golden Rules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>1-Line Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>ORB</b></td><td>Opening Range Breakout — price breaking above/below the first 15 minutes' high or low.</td></tr>
+            <tr><td><b>VWAP</b></td><td>Average price weighted by volume today. Above VWAP = buyers stronger; below = sellers stronger.</td></tr>
+            <tr><td><b>RVOL</b></td><td>Today's trading volume compared to normal. <code>2.0x</code> = twice as busy as usual.</td></tr>
+            <tr><td><b>MIS Margin</b></td><td>Intraday borrowed buying power from Indian brokers (up to 5× on Nifty 50). Bigger positions = bigger gains <i>and</i> bigger losses — learn at 1× first!</td></tr>
+            <tr><td><b>Gross vs Net P&amp;L</b></td><td>Gross = raw price profit. <b>Net = Gross minus brokerage, taxes, and slippage</b> (the only number that matters!).</td></tr>
+            <tr><td><b>Profit Factor (PF)</b></td><td>Total ₹ earned on wins ÷ Total ₹ lost on losses. Aim for <b>&gt; 1.3</b> over 40+ days.</td></tr>
+            <tr><td><b>1R (R-Multiple)</b></td><td>Your planned risk per trade. Winning <code>+2R</code> means you earned 2× what you risked.</td></tr>
+            <tr><td><b>Max Drawdown</b></td><td>Biggest temporary drop from a high point to a low point. Lower = safer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <b>Golden Rules for Success:</b><br>
+        1. Never judge a strategy on 1 day — wait for <b>4–8 weeks</b> of paper trades.<br>
+        2. Never jump straight to <code>5× MIS</code> before proving profit consistently at <b><code>1× Cash</code></b>.<br>
+        3. Always keep <b>Fees + Slippage ON</b> so your dashboard never lies to you.<br>
+        4. Focus on <b>Net P&amp;L</b>, <b>Profit Factor</b>, and <b>Max Drawdown</b> — not just Win Rate!
+      </div>
     </section>
 
-    <!-- SECTION 8 -->
-    <section class="card" id="faq">
-      <h2>8. Files on Your Computer, Launching &amp; Quick FAQ</h2>
-      <ul>
-        <li><strong>Application folder:</strong> <code>E:\ShareMarketApp\</code></li>
-        <li><strong>One-click launcher:</strong> <code>E:\ShareMarketApp\run_app.bat</code></li>
-        <li><strong>Browser address:</strong> <code>http://localhost:5055</code></li>
-        <li><strong>This User Guide:</strong> <code>E:\ShareMarketApp\USER_GUIDE.html</code> (also available inside the app at <code>http://localhost:5055/guide</code>)</li>
-        <li><strong>Your local database:</strong> <code>E:\ShareMarketApp\data\sharemarket.db</code> (single-file open-source SQLite DB — you can back it up simply by copying this file!).</li>
-      </ul>
-
-      <h3>Common Questions</h3>
-      <ul>
-        <li><strong>Q: Why does the Replay button only show small trades or skip some stocks?</strong><br/>A: Because safety sizing caps each trade at <code>1%</code> risk of your capital AND <code>20%</code> allocation (max ₹20,000 per stock on ₹1L). If a stock is priced at ₹25,000/share, 0 shares fit inside ₹20,000, so it is safely skipped. Increase your Capital in the top bar anytime!</li>
-        <li><strong>Q: Does the app run if my PC is turned off or asleep?</strong><br/>A: No — it runs 100% locally on your Windows PC. Just open <code>run_app.bat</code> during market hours (or use Replay in the evening/weekends).</li>
-        <li><strong>Q: Are my old Python scripts in D:\ deleted?</strong><br/>A: No! All files in <code>D:\ChatGPTShare</code>, <code>D:\ClaudeScript</code>, and <code>D:\GemeniScript</code> were left completely untouched.</li>
-        <li><strong>Q: How do I improve win rate over time?</strong><br/>A: Don't change settings after just 1 day. Let it run for 5–10 trading days, check <strong>Weekly &amp; Monthly</strong> to see which strategy and side (Long vs Short) actually earns after fees, log observations in <strong>Improvement Lab</strong>, export the Markdown file, and review it with me!</li>
-        <li><strong>Q: Disclaimer</strong><br/>A: This utility is strictly for educational, research, and paper-trading analysis. Market data from free public feeds (Official NSE MCP / Yahoo Finance) can be delayed by 1–3 minutes and simulated fills differ from live NSE order-book execution. It is not financial advice or a guarantee of profit.</li>
-      </ul>
-    </section>
-
-    <div class="footer">
-      ShareMarketApp — Local NSE Paper Trading Arena • Built in ASP.NET Core 9 + SQLite + HTML/JS • Zero real money risked.
-    </div>
+    <footer>ShareMarketApp — Paper Trading Arena • Plain-English Laptop Guide (Updated 29 Dec 2026)</footer>
   </main>
 </body>
 </html>

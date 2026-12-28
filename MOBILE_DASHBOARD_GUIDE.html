@@ -3,404 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShareMarketApp — Mobile Dashboard Guide (Plain English)</title>
+  <title>ShareMarketApp — iPhone / Mobile Dashboard Guide (Plain English)</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --blue: #0284c7;
-      --blue-bg: #e0f2fe;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-      --red: #b91c1c;
-      --red-bg: #fee2e2;
-      --amber: #b45309;
-      --amber-bg: #fef3c7;
-      --purple: #6d28d9;
-      --purple-bg: #ede9fe;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --blue: #0284c7; --blue-bg: #e0f2fe; --green: #15803d; --green-bg: #dcfce7;
+      --red: #b91c1c; --red-bg: #fee2e2; --amber: #b45309; --amber-bg: #fef3c7;
+      --purple: #6d28d9; --purple-bg: #ede9fe;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 15px;
-    }
-    .hero {
-      background: linear-gradient(135deg, #0b1120 0%, #1e3a5f 60%, #0284c7 100%);
-      color: #fff;
-      padding: 40px 20px 32px;
-    }
-    .hero-inner { max-width: 960px; margin: 0 auto; }
-    .hero h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: -0.02em; }
-    .hero p { margin: 0; font-size: 16px; color: #dbeafe; max-width: 740px; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .badge {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .container { max-width: 960px; margin: 24px auto 60px; padding: 0 16px; }
-    .toc {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-    }
-    .toc h2 { margin: 0 0 10px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+    .hero { background: linear-gradient(135deg, #0b1120 0%, #1e3a5f 60%, #0284c7 100%); color: #fff; padding: 38px 20px 30px; }
+    .hero-inner { max-width: 980px; margin: 0 auto; }
+    .hero h1 { margin: 0 0 8px; font-size: 29px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 16px; color: #dbeafe; max-width: 760px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+    .container { max-width: 980px; margin: 22px auto 60px; padding: 0 16px; }
+    .toc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; }
+    .toc h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 16px; }
     .toc a { color: var(--blue); text-decoration: none; font-weight: 500; font-size: 14px; }
     .toc a:hover { text-decoration: underline; }
-    section.card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    h2.sec-title {
-      margin: 0 0 12px;
-      font-size: 21px;
-      color: #0f172a;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-    }
+    section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    h2.sec-title { margin: 0 0 12px; font-size: 21px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
     h3 { margin: 18px 0 8px; font-size: 16px; color: #1e293b; }
-    p { margin: 8px 0; }
-    ul, ol { margin: 8px 0; padding-left: 22px; }
+    p { margin: 8px 0; color: #334155; }
+    ul, ol { margin: 8px 0; padding-left: 22px; color: #334155; }
     li { margin: 5px 0; }
-    .callout {
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 14px 0;
-      border-left: 4px solid var(--blue);
-      background: var(--blue-bg);
-      color: #0c4a6e;
-      font-size: 14.5px;
-    }
-    .callout.green { border-color: var(--green); background: var(--green-bg); color: #14532d; }
-    .callout.amber { border-color: var(--amber); background: var(--amber-bg); color: #78350f; }
-    .callout.red { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
-    .pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .p-green { background: var(--green-bg); color: var(--green); }
-    .p-red { background: var(--red-bg); color: var(--red); }
-    .p-amber { background: var(--amber-bg); color: var(--amber); }
-    .p-blue { background: var(--blue-bg); color: var(--blue); }
-    .p-purple { background: var(--purple-bg); color: var(--purple); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
-    .mini-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      background: #f8fafc;
-    }
-    .mini-box h4 { margin: 0 0 6px; font-size: 15px; }
-    .mini-box p { margin: 0; font-size: 14px; color: var(--muted); }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 700; color: #334155; }
-    .flow {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .flow-step {
-      flex: 1 1 160px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      font-size: 13.5px;
-    }
-    .flow-step b { display: block; font-size: 14.5px; margin-bottom: 3px; color: #0f172a; }
-    .flow-arrow { font-size: 20px; font-weight: 700; color: var(--blue); }
-    code {
-      background: #e2e8f0;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 13px;
-    }
-    .url-box {
-      display: block;
-      background: #0f172a;
-      color: #38bdf8;
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 13.5px;
-      word-break: break-all;
-      text-decoration: none;
-      margin: 8px 0;
-    }
-    .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; }
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 24px; }
-      section.card { padding: 18px 16px; }
-      .flow-arrow { display: none; }
-      table { font-size: 13px; }
-      th, td { padding: 7px 6px; }
-    }
+    .callout { border-radius: 10px; padding: 13px 16px; margin: 12px 0; border-left: 4px solid var(--blue); background: var(--blue-bg); color: #0c4a6e; font-size: 14.5px; }
+    .callout.warn { border-color: var(--amber); background: var(--amber-bg); color: #78350f; }
+    .callout.good { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .c-green { background: var(--green-bg); color: var(--green); }
+    .c-red { background: var(--red-bg); color: var(--red); }
+    .c-amber { background: var(--amber-bg); color: var(--amber); }
+    .c-blue { background: var(--blue-bg); color: var(--blue); }
+    .c-purple { background: var(--purple-bg); color: var(--purple); }
+    .c-gray { background: #e2e8f0; color: #334155; }
+    code { background: #f1f5f9; padding: 1px 6px; border-radius: 5px; font-size: 13px; font-family: Consolas, monospace; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
   </style>
 </head>
 <body>
-
   <header class="hero">
     <div class="hero-inner">
-      <h1>ShareMarketApp — Mobile Dashboard Guide</h1>
-      <p>A simple, plain-English walkthrough of your mobile dashboard, every button and number on the screen, when it updates automatically, and how it relates to your laptop app.</p>
+      <h1>ShareMarketApp — iPhone / Mobile Dashboard Guide</h1>
+      <p>Written in simple, everyday English. Every button, tab, column, dropdown, status, and badge explained — zero stock-market jargon required.</p>
       <div class="badge-row">
-        <span class="badge">PAPER TRADING ONLY (₹0 Real Risk)</span>
-        <span class="badge">Works With Laptop OFF</span>
-        <span class="badge">Free Forever (GitHub + Telegram)</span>
-        <span class="badge">Updated: 27 Dec 2026</span>
+        <span class="badge">PAPER ONLY (Virtual Money)</span>
+        <span class="badge">5 Mobile Tabs</span>
+        <span class="badge">6 Strategies</span>
+        <span class="badge">1× Cash Safe Default</span>
+        <span class="badge">Exact cron-job.org Times</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-
     <nav class="toc">
-      <h2>Quick Jump</h2>
+      <h2>Jump to Any Section</h2>
       <div class="toc-grid">
-        <a href="#what-is-it">1. What Is the Mobile Dashboard?</a>
-        <a href="#daily-schedule">2. Automatic Daily Schedule</a>
-        <a href="#top-bar">3. The Top Bar &amp; Buttons</a>
-        <a href="#five-tabs">4. The 5 Bottom Tabs Explained</a>
-        <a href="#strategies">5. The 5 Trading Strategies</a>
-        <a href="#glossary">6. Plain-English Word Dictionary</a>
-        <a href="#sync">7. Laptop vs GitHub: Are They in Sync?</a>
-        <a href="#iphone">8. Add Like an App on iPhone</a>
-        <a href="#safety">9. Safety Reminders</a>
+        <a href="#topbar">1. Top Bar (Buttons &amp; Pills)</a>
+        <a href="#home">2. Tab 1: Home (Overview)</a>
+        <a href="#signals">3. Tab 2: Signals &amp; News</a>
+        <a href="#trades">4. Tab 3: Paper Trades</a>
+        <a href="#charts">5. Tab 4: Charts</a>
+        <a href="#proof">6. Tab 5: Backtest Proof</a>
+        <a href="#statuses">7. Every Status Explained</a>
+        <a href="#strategies">8. All 6 Strategies (Simple)</a>
+        <a href="#dropdowns">9. Every Dropdown &amp; Filter</a>
+        <a href="#example">10. Real Example: How to Read a Day</a>
+        <a href="#schedule">11. When Data Updates &amp; iPhone App</a>
       </div>
     </nav>
 
-    <!-- 1 -->
-    <section class="card" id="what-is-it">
-      <h2 class="sec-title">1. What Is the Mobile Dashboard?</h2>
-      <p>Think of the mobile dashboard as a <b>live report card on your phone</b>. Every weekday (Monday to Friday), a free cloud robot inside <b>GitHub</b> wakes up automatically, checks the top 50 Indian stocks (<code>NIFTY50</code>), looks for bad news headlines, runs <b>pretend (paper) trades</b> with virtual ₹1,00,000, sends you a <b>Telegram message</b>, and updates this webpage.</p>
-      <a class="url-box" href="https://sagarkarande.github.io/ShareMarketDashboard/" target="_blank" rel="noopener">https://sagarkarande.github.io/ShareMarketDashboard/</a>
-      <div class="callout green">
-        <b>No real money is ever touched.</b> It does not place real orders in Zerodha or any broker. It is a safe practice notebook that calculates realistic brokerage, taxes, and price slippage so results stay honest.
-      </div>
-      <div class="callout amber">
-        <b>Do you need to tap any "Scan" button on your phone?</b><br />
-        <b>No!</b> The mobile dashboard is <b>read-only</b> (just for viewing). You only ever tap <b>↻ Refresh</b> to see the latest update saved by GitHub.
-      </div>
-    </section>
-
-    <!-- 2 -->
-    <section class="card" id="daily-schedule">
-      <h2 class="sec-title">2. When Does It Update Automatically? (Mon–Fri, IST)</h2>
-      <p>Even if your home laptop is completely switched off, GitHub runs on its own clock every weekday:</p>
-      <div class="flow">
-        <div class="flow-step">
-          <b>10:15 AM — Morning Scan</b>
-          Checks 50 NIFTY stocks, picks top setups, checks news for red flags, sends Telegram alert, updates dashboard.
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step">
-          <b>10:45 AM – 2:45 PM — Check-Ins</b>
-          Checks every 30 min (10:45, 11:15, 11:45, 12:15, 12:45, 1:15, 1:45, 2:15, 2:45) to track active trades &amp; progress.
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step">
-          <b>3:20 PM — End-of-Day Close</b>
-          Squares off open trades (at 3:15 PM prices), deducts fees + slippage, sends full daily P&amp;L summary on Telegram.
-        </div>
-      </div>
-      <p style="font-size:13.5px; color:var(--muted);">*GitHub's free schedule clock can occasionally be 2–10 minutes late during busy times. That is completely normal.</p>
-    </section>
-
-    <!-- 3 -->
-    <section class="card" id="top-bar">
-      <h2 class="sec-title">3. The Top Bar &amp; Buttons</h2>
-      <table>
-        <thead><tr><th>Item on Screen</th><th>What It Means in Plain English</th></tr></thead>
-        <tbody>
-          <tr><td><b>ShareMarketApp <span class="pill p-blue">PAPER ONLY</span></b></td><td>App name + reminder that all trades are virtual practice money only.</td></tr>
-          <tr><td><b>Updated: ... • Cap ₹1,00,000</b></td><td>Exact date/time (IST) the dashboard snapshot was last created and the virtual starting budget (₹1 Lakh).</td></tr>
-          <tr><td><b><code>NIFTY50 • Top-2</code></b></td><td>It scans the 50 biggest NSE companies and takes at most <b>2 trades per strategy</b> (₹50,000 per trade, no borrowed money/leverage).</td></tr>
-          <tr><td><b><span class="pill p-green">Live Sync</span> / <span class="pill p-amber">Offline</span></b></td><td><b>Live Sync</b> = loaded the latest file cleanly. <b>Offline</b> = could not reach GitHub (check internet and tap Refresh).</td></tr>
-          <tr><td><b>↻ Refresh</b></td><td>Fetches the newest snapshot right away without reloading the whole app.</td></tr>
-          <tr><td><b>CSV</b></td><td>Downloads all paper trades as a spreadsheet file (<code>trades.csv</code>) you can open in Excel/Google Sheets.</td></tr>
-          <tr><td><b>Blue info banner (if shown)</b></td><td>Appears before the first live weekday scan runs — tells you you're currently looking at the latest replay/demo session. It disappears automatically once live scans begin.</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 4 -->
-    <section class="card" id="five-tabs">
-      <h2 class="sec-title">4. The 5 Bottom Tabs Explained</h2>
-      <p>On your phone, tap any of the 5 icons at the bottom of the screen (on a wider screen, they appear along the top):</p>
-
-      <div class="grid-2">
-        <div class="mini-box">
-          <h4>🏠 Home (Overview)</h4>
-          <p>Your 10-second morning check. Shows 4 big summary cards (<b>Net P&amp;L</b>, <b>Win Rate</b>, <b>Open/Pending trades</b>, <b>Fees + Slippage</b>), the <b>Strategy Scoreboard</b> comparing all 5 strategies, and today's <b>Latest Top Picks</b> with news badges.</p>
-        </div>
-        <div class="mini-box">
-          <h4>⚡ Signals (Signals &amp; News)</h4>
-          <p>Shows the stock ideas spotted by the robot, their <b>Score</b>, current price (<b>LTP</b>), entry <b>Trigger</b>, safety Stop-Loss (<b>SL</b>), profit <b>Target</b>, volume strength (<b>RVOL</b>), suggested quantity (<b>Qty</b>), <b>News Risk</b> badge (tap to read the article!), and plain reasons why it was picked. Use the dropdown to filter by strategy.</p>
-        </div>
-        <div class="mini-box">
-          <h4>📒 Trades (Paper Trades)</h4>
-          <p>Your complete trade diary. Filter by <b>Strategy</b> or <b>Status</b> (Pending, Open, Closed Target, Closed SL, Closed EOD, Closed Trail, Expired). Shows exact Entry → Exit price, Fees, Slippage, Net Profit/Loss, and why each trade closed.</p>
-        </div>
-        <div class="mini-box">
-          <h4>📊 Charts</h4>
-          <p>3 easy visual graphs:<br />
-            1. <b>Cumulative Net P&amp;L</b> — Is your total growing upward over time?<br />
-            2. <b>Daily Net P&amp;L</b> — Green bar = winning day, Red bar = losing day.<br />
-            3. <b>Strategy Net P&amp;L</b> — Side-by-side race showing which strategy made the most.</p>
-        </div>
-        <div class="mini-box" style="grid-column: 1 / -1;">
-          <h4>🧪 Proof (Backtest Proof)</h4>
-          <p>Shows the <b>historical test results</b> (currently Run #10: 42 trading days across 50 NIFTY stocks, with realistic fees and slippage deducted). Think of it as the robot's past exam marks, including <b>Max DD</b> (biggest temporary dip). Right now, <b>ORB + VWAP Pro</b> is #1 (50% win rate, +₹6,047.49 net, profit factor 1.38).</p>
-        </div>
+    <!-- 1. TOP BAR -->
+    <section class="card" id="topbar">
+      <h2 class="sec-title">1. Top Bar (Always Visible)</h2>
+      <p>URL: <code>https://sagarkarande.github.io/ShareMarketDashboard/</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip c-amber">PAPER ONLY</span></td><td>Safety badge. No real money or broker account is connected. Everything is virtual practice.</td></tr>
+            <tr><td><b>Updated: … • Cap ₹1,00,000 • 1× Cash</b></td><td>Shows the exact date/time the data was last saved, your virtual money per strategy (<b>₹1,00,000</b>), and margin mode (<b>1× Cash</b> = no borrowed money; <b>5× MIS</b> = broker margin mode if ever turned on).</td></tr>
+            <tr><td><b>NIFTY50 • Top-2</b></td><td>Which pool of stocks was scanned (the 50 biggest NSE companies) and how many top picks each strategy can buy per day (maximum 2).</td></tr>
+            <tr><td><span class="chip c-green">Live Sync</span> / <span class="chip c-amber">Offline</span></td><td><b>Live Sync</b> = loaded the newest data successfully. <b>Offline</b> = could not reach GitHub Pages right now (check internet).</td></tr>
+            <tr><td><b>↻ Refresh</b></td><td>Fetches the newest snapshot immediately (bypasses old phone cache).</td></tr>
+            <tr><td><b>CSV</b></td><td>Downloads all displayed paper trades as a spreadsheet file you can open in Excel / Numbers / Google Sheets.</td></tr>
+            <tr><td><b>Blue Notice Banner</b> *(only when shown)*</td><td>Appears only if there are zero live trades yet and the app is showing an older replay/demo day. Once live trades exist, it disappears automatically.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 5 -->
+    <!-- 2. HOME / OVERVIEW -->
+    <section class="card" id="home">
+      <h2 class="sec-title">2. Tab 1: 🏠 Home (Overview)</h2>
+      <p>Your 10-second daily health check. It has 3 parts:</p>
+
+      <h3>A. Top 4 Summary Cards (KPI Boxes)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Card</th><th>What It Shows</th><th>How to Read It</th></tr></thead>
+          <tbody>
+            <tr><td><b>Net P&amp;L</b></td><td>Total profit/loss <b>after</b> fees &amp; slippage. Below it: <b>ROI %</b> and <b>Gross ₹</b> (before costs).</td><td>Green = real net profit. Red = net loss. Even if Gross is green, fees + slippage can make Net red on flat days.</td></tr>
+            <tr><td><b>Win Rate</b></td><td>Percentage of closed trades that ended <b>net green</b> (above ₹0). Shows <code>W / L (closed)</code>.</td><td>Around <b>45%–55%</b> can still be very profitable if winning trades are bigger than losing trades!</td></tr>
+            <tr><td><b>Open / Pending</b></td><td>How many trades are currently running (<b>Open</b>) vs waiting for their entry price (<b>Pending</b>).</td><td>After market close (3:15 PM), both should normally be <code>0 / 0</code>.</td></tr>
+            <tr><td><b>Fees + Slippage</b></td><td>Total estimated brokerage, STT, GST, stamp duty, SEBI fees + 0.05% price slippage on each side.</td><td>On ₹50,000 per trade at 1× cash, costs are roughly <b>₹100 per trade</b> (~0.20% round-trip).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. Strategy Scoreboard Table (Every Column)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Strategy</b></td><td>Which trading "player" (rule set) took the trades.</td></tr>
+            <tr><td><b>Closed</b></td><td>Number of finished trades (excludes pending or expired orders).</td></tr>
+            <tr><td><b>W/L</b></td><td>Wins / Losses (counted <b>after</b> fees &amp; slippage).</td></tr>
+            <tr><td><b>WR%</b></td><td>Win Rate % = <code>Wins ÷ Closed × 100</code>.</td></tr>
+            <tr><td><b>Gross</b></td><td>Profit or loss <b>before</b> fees and slippage.</td></tr>
+            <tr><td><b>Fees</b></td><td>Indian intraday (MIS) brokerage + STT + exchange + SEBI + stamp duty + GST.</td></tr>
+            <tr><td><b>Slip</b></td><td>Realistic fill slippage (0.05% worse price on buy and 0.05% worse on sell).</td></tr>
+            <tr><td><b>Net P&amp;L</b></td><td><b>The truth!</b> <code>Gross − Fees − Slippage</code>. This is what you actually keep.</td></tr>
+            <tr><td><b>PF (Profit Factor)</b></td><td><code>Total ₹ Won ÷ Total ₹ Lost</code>. Below <code>1.0</code> = losing. <code>1.0–1.2</code> = barely positive. <b><code>1.3+</code> = strong!</b></td></tr>
+            <tr><td><b>Avg R</b></td><td>Average profit/loss measured in "risk units" (<code>1R</code> = planned stop-loss distance). <code>+0.12R</code> means on average you made 12% of the amount you risked per trade.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>C. Latest Top Picks (News Risk Checked)</h3>
+      <p>Quick preview of the top 12 latest signals from the morning <code>10:15 IST</code> scan (same columns as Tab 2, shortened for phone screens).</p>
+    </section>
+
+    <!-- 3. SIGNALS & NEWS -->
+    <section class="card" id="signals">
+      <h2 class="sec-title">3. Tab 2: ⚡ Signals (Signals &amp; News)</h2>
+      <p>Shows the exact shopping list created at <b>10:15 AM IST</b> before trades trigger.</p>
+      <p><b>Header Line:</b> e.g., <code>2026-12-28 • 50 scanned • Nifty +0.15% (SIDEWAYS)</code> tells you the market mood at 10:15 AM:
+        <span class="chip c-green">BULLISH</span> (Nifty &gt; +0.25%),
+        <span class="chip c-red">BEARISH</span> (Nifty &lt; −0.25%), or
+        <span class="chip c-gray">SIDEWAYS</span> (flat/choppy, between −0.25% and +0.25%).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Strategy</b></td><td>Which strategy spotted this stock.</td></tr>
+            <tr><td><b>Symbol</b></td><td>NSE stock ticker (e.g., <code>DRREDDY</code>, <code>ADANIPORTS</code>, <code>GRASIM</code>).</td></tr>
+            <tr><td><b>Side</b></td><td><span class="chip c-green">LONG</span> = bet price goes <b>UP</b> (buy first, sell later). <span class="chip c-red">SHORT</span> = bet price goes <b>DOWN</b> (sell first, buy back cheaper later).</td></tr>
+            <tr><td><b>Score</b></td><td>Conviction rating from <code>0–100</code>. Higher = stronger setup according to that strategy's rules.</td></tr>
+            <tr><td><b>LTP</b></td><td>Last Traded Price at the exact moment of the 10:15 AM scan.</td></tr>
+            <tr><td><b>Trigger</b></td><td>The exact price the stock <b>must reach</b> to start the trade. If it never touches this price before 11:30 AM, no trade happens (<code>EXPIRED</code>).</td></tr>
+            <tr><td><b>SL (Stop-Loss)</b></td><td>Safety exit price. If the trade goes wrong and hits SL, it closes automatically to limit your loss.</td></tr>
+            <tr><td><b>Target</b></td><td>Goal exit price for booking profit (or booking half profit and trailing the rest).</td></tr>
+            <tr><td><b>RVOL</b></td><td>Relative Volume (how busy today's trading is vs normal). <code>1.0x</code> = normal, <code>2.0x+</code> = busy, <code>5x+</code> = huge institutional activity!</td></tr>
+            <tr><td><b>Qty</b></td><td>How many shares to buy/sell (automatically calculated from your ₹1L capital, max 50% allocation, and 1% risk cap).</td></tr>
+            <tr><td><b>News Risk</b></td><td>Free Google News check for the last 48h. Tap the badge to open the article!<br>
+              <span class="chip c-green">CLEAR</span> No scary headlines.<br>
+              <span class="chip c-amber">WATCH</span> Notable event (dividend, block deal, merger, upgrade, order win).<br>
+              <span class="chip c-red">⚠ RED</span> Serious warning (SEBI order, raid, USFDA alert, results drop, fraud, resignation).<br>
+              <span class="muted"><b>—</b></span> No news feed / not checked.</td></tr>
+            <tr><td><b>Reasons</b></td><td>Short checklist of why the strategy liked this stock (e.g., <code>RVOL 2.63x | Above VWAP | EMA 9&gt;20&gt;50</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. TRADES -->
+    <section class="card" id="trades">
+      <h2 class="sec-title">4. Tab 3: 📒 Trades (Paper Trades)</h2>
+      <p>The official diary of every paper order — from waiting, to active, to closed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Date</b></td><td>Trading session date (<code>YYYY-MM-DD</code>).</td></tr>
+            <tr><td><b>Strategy / Symbol / Side</b></td><td>Who traded, which stock, and LONG (up) or SHORT (down).</td></tr>
+            <tr><td><b>Status</b></td><td>Current life stage of the trade (see <a href="#statuses">Section 7</a> for every single status).</td></tr>
+            <tr><td><b>Entry → Exit</b></td><td>Actual simulated buy/sell fill price (includes 0.05% slippage) → actual exit fill price (includes 0.05% slippage). Shows <code>—</code> if not filled/closed yet.</td></tr>
+            <tr><td><b>Qty</b></td><td>Total number of shares traded.</td></tr>
+            <tr><td><b>Gross / Fees / Slip / Net P&amp;L</b></td><td>Profit before costs → NSE fees → slippage cost → final profit/loss you actually keep.</td></tr>
+            <tr><td><b>R</b></td><td>Multiple of initial risk. <code>-1.0R</code> = lost the planned stop-loss amount. <code>+2.0R</code> = won double your planned risk! <code>0.0R</code> = breakeven.</td></tr>
+            <tr><td><b>Reason</b></td><td>Why the trade closed (e.g., <code>Stop-Loss hit</code>, <code>Target hit</code>, <code>Chandelier trail hit</code>, <code>Auto Square-Off (15:15 IST)</code>, or <code>Trigger not hit before 11:30</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. CHARTS -->
+    <section class="card" id="charts">
+      <h2 class="sec-title">5. Tab 4: 📊 Charts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chart</th><th>What It Shows &amp; What "Good" Looks Like</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cumulative Net P&amp;L</b></td><td>Running total profit/loss line over time (after all costs). <b>Good:</b> slopes steadily upward from left to right.</td></tr>
+            <tr><td><b>Daily Net P&amp;L</b></td><td>One bar per day. Green bar = winning day, red bar = losing day.</td></tr>
+            <tr><td><b>Strategy Net P&amp;L</b></td><td>Side-by-side comparison bar for all 6 strategies. Quickly spot the #1 winner and the weakest player.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. BACKTEST PROOF -->
+    <section class="card" id="proof">
+      <h2 class="sec-title">6. Tab 5: 🧪 Proof (Backtest Proof)</h2>
+      <p>Shows the latest saved historical simulation (prefers your <b>NIFTY50</b> 2-month test run) so you can compare today's paper trading against 42+ real trading days of proof.</p>
+      <p><b>Extra Column Here — <code>Max DD</code> (Max Drawdown):</b> The biggest peak-to-bottom temporary drop in ₹ during the test period. Lower is calmer and easier on your nerves (e.g., <code>-₹3,400</code> on ₹1,00,000 = only a 3.4% dip!).</p>
+    </section>
+
+    <!-- 7. STATUSES -->
+    <section class="card" id="statuses">
+      <h2 class="sec-title">7. Every Trade Status Explained</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Status</th><th>Dropdown Label</th><th>Simple Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>PENDING_TRIGGER</code></td><td>Pending</td><td>Order is waiting for the stock to hit its <b>Trigger</b> price (only allowed before 11:30 AM).</td></tr>
+            <tr><td><code>OPEN</code></td><td>Open</td><td>Price hit the trigger! Trade is live and being watched for SL / Target / 3:15 PM close.</td></tr>
+            <tr><td><code>PARTIAL_OPEN</code></td><td>*(shows on laptop)*</td><td>Target 1 was hit — <b>half the shares booked profit</b>, and the remaining half is riding with a trailing stop-loss!</td></tr>
+            <tr><td><code>CLOSED_TARGET</code></td><td>Closed Target</td><td>Trade hit its full profit target and closed automatically. Great win!</td></tr>
+            <tr><td><code>CLOSED_TRAIL</code></td><td>Closed Trail</td><td>After booking partial profit, price pulled back and hit the moving safety stop-loss.</td></tr>
+            <tr><td><code>CLOSED_SL</code></td><td>Closed SL</td><td>Trade went the wrong way and hit Stop-Loss to protect your capital. Normal part of trading.</td></tr>
+            <tr><td><code>CLOSED_EOD</code></td><td>Closed EOD</td><td>Neither SL nor Target hit — closed automatically at <b>3:15 PM IST</b> (intraday auto square-off).</td></tr>
+            <tr><td><code>EXPIRED</code></td><td>Expired</td><td>The stock never reached its Trigger price before 11:30 AM, so the order was cancelled safely (₹0 loss, ₹0 fee).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. STRATEGIES -->
     <section class="card" id="strategies">
-      <h2 class="sec-title">5. The 5 Trading Strategies (Simple Explanation)</h2>
-      <p>Think of these as 5 different "virtual traders" testing their own rules on the same stock market every day so you can see who performs best:</p>
-      <table>
-        <thead><tr><th>Strategy Name</th><th>How It Thinks (Plain English)</th></tr></thead>
-        <tbody>
-          <tr><td><b>ORB + VWAP Pro</b> <span class="pill p-green">#1 Backtest</span></td><td>Watches the first 15 minutes (9:15–9:30 AM) to draw a "box". Only trades when price breaks out of that box <i>on the right side of the day's average price (VWAP)</i> with strong volume. Clean 2.5R target or end-of-day exit.</td></tr>
-          <tr><td><b>Claude Top-5</b></td><td>Similar opening-range breakout idea with a trailing safety stop ("Chandelier") that follows price to lock in gains if a trade runs in its favor.</td></tr>
-          <tr><td><b>Unified Pro</b></td><td>Combines several checks at once (breakout, moving averages, VWAP, Nifty market direction, candle patterns) and picks the highest-scoring setups.</td></tr>
-          <tr><td><b>ChatGPT V2</b></td><td>Cautious breakout trader that avoids "chasing" stocks that have already run too far too fast. Uses a slightly smaller 2.0R profit target.</td></tr>
-          <tr><td><b>Adaptive Brain</b></td><td>Tries to look at recent market mood and blend/adapt across the other strategies automatically. (Can lag slightly when the market switches mood quickly.)</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 6 -->
-    <section class="card" id="glossary">
-      <h2 class="sec-title">6. Plain-English Word Dictionary</h2>
-      <table>
-        <thead><tr><th>Word / Label</th><th>Simple Meaning</th></tr></thead>
-        <tbody>
-          <tr><td><span class="pill p-green">LONG</span></td><td>Betting the stock price will go <b>UP</b> (buy first, sell higher later).</td></tr>
-          <tr><td><span class="pill p-red">SHORT</span></td><td>Betting the stock price will go <b>DOWN</b> (intraday sell first, buy back lower later).</td></tr>
-          <tr><td><b>LTP</b></td><td>Last Traded Price — the latest stock price when scanned.</td></tr>
-          <tr><td><b>Trigger</b></td><td>The exact price a stock must cross before the trade actually starts. If it never touches this price, the trade becomes <b>EXPIRED</b> (no loss, no gain).</td></tr>
-          <tr><td><b>SL (Stop-Loss)</b></td><td>The emergency exit price to keep any single loss small if the stock moves the wrong way.</td></tr>
-          <tr><td><b>Target</b></td><td>The goal price where the robot takes profit.</td></tr>
-          <tr><td><b>Qty</b></td><td>Number of shares in the pretend trade (sized so each slot uses up to ₹50,000).</td></tr>
-          <tr><td><b>RVOL</b></td><td>Relative Volume — how busy the stock is compared to a normal day. <code>2.0x</code> means twice as much trading activity as usual (strong interest!).</td></tr>
-          <tr><td><b>Gross P&amp;L</b></td><td>Raw profit or loss <i>before</i> subtracting taxes/charges.</td></tr>
-          <tr><td><b>Fees</b></td><td>Estimated real NSE intraday charges (brokerage, STT, GST, stamp duty, exchange fees).</td></tr>
-          <tr><td><b>Slip (Slippage)</b></td><td>Small extra cost (<code>0.05%</code> each side) to account for real-world price movement between clicking and filling.</td></tr>
-          <tr><td><b>Net P&amp;L</b></td><td><b>The real bottom line</b> = Gross P&amp;L − Fees − Slippage. This is the number that matters most.</td></tr>
-          <tr><td><b>WR% (Win Rate)</b></td><td>Out of 10 closed trades, how many ended in profit (e.g., 50% = 5 winners, 5 losers).</td></tr>
-          <tr><td><b>PF (Profit Factor)</b></td><td>Total rupees won divided by total rupees lost. Above <b>1.0</b> = making money; above <b>1.3</b> = strong; below <b>1.0</b> = losing money.</td></tr>
-          <tr><td><b>R / Avg R</b></td><td>Profit or loss measured in "risk units". <code>+1R</code> = made as much as you risked; <code>-1R</code> = lost the planned risk amount; <code>+2R</code> = made double your risk.</td></tr>
-          <tr><td><b>Max DD (Max Drawdown)</b></td><td>The biggest peak-to-bottom temporary drop during testing — shows how bumpy the ride can feel.</td></tr>
-          <tr><td><span class="pill p-green">CLEAR</span> / <span class="pill p-amber">WATCH</span> / <span class="pill p-red">⚠ RED</span></td><td>Free Google News headline check. <b>CLEAR</b> = no scary news found. <b>WATCH</b> = minor caution. <b>RED</b> = big warning headline (fraud, probe, plunge, crash, etc.) — tap the badge to read the article.</td></tr>
-          <tr><td><b>CLOSED_EOD</b></td><td>Closed automatically at <b>3:15 PM IST</b> before the Indian stock market shuts.</td></tr>
-          <tr><td><b>EXPIRED</b></td><td>Price never crossed the entry Trigger in time, so the trade was safely cancelled with ₹0 loss.</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 7 -->
-    <section class="card" id="sync">
-      <h2 class="sec-title">7. Laptop vs GitHub: Do You Click Scan? Are Both in Sync?</h2>
-
-      <div class="callout green">
-        <b>Question 1: Do I need to click "Scan Live Market" manually when I open the laptop dashboard?</b><br />
-        <b>No!</b> On your laptop dashboard (<code>https://sharemarket.local</code> or <code>run_app.bat</code>), the built-in <b>Auto Engine is ON by default</b>. Whenever the laptop app is open during NSE market hours (Mon–Fri, 9:15 AM–3:30 PM), it automatically scans every <b>60 seconds</b> and monitors open trades every <b>15 seconds</b>.<br />
-        And you only click "Scan Live Market" manually if you want an extra on-demand scan right now (or outside market hours to replay).
+      <h2 class="sec-title">8. All 6 Strategies (In One Sentence Each)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Friendly Name</th><th>How It Picks Stocks (Simple)</th></tr></thead>
+          <tbody>
+            <tr><td><code>ORB_VWAP_PRO</code></td><td><b>ORB + VWAP Pro</b> ⭐</td><td>Breakout above/below the first 15-minute high/low (ORB), strictly on the right side of VWAP (average buyer/seller price), strong volume. <b>#1 in 42-day test!</b></td></tr>
+            <tr><td><code>ORB_SIP_CRABEL</code></td><td><b>Stocks-in-Play + NR7</b> *(New)*</td><td>Based on research papers: looks for stocks with unusual morning volume (vs past 14 days), tight prior-day coils (NR7/NR4/Inside Day), and blocks trades against a strong Nifty move.</td></tr>
+            <tr><td><code>UNIFIED_PRO</code></td><td><b>Unified Pro</b></td><td>Combines trend (EMA 9/20/50), VWAP, volume, Nifty direction, and candlestick patterns into one score.</td></tr>
+            <tr><td><code>CHATGPT_V2</code></td><td><b>ChatGPT V2</b></td><td>Punishes stocks that have already run too far away from VWAP ("anti-chase"), aims for a clean fixed target (1.8R–2.0R).</td></tr>
+            <tr><td><code>CLAUDE_TOP5</code></td><td><b>Claude Top-5</b></td><td>Equal-rupee split on classic ORB breakouts with VWAP &amp; EMA trend, uses a wide trailing stop-loss to let winners run.</td></tr>
+            <tr><td><code>ADAPTIVE_BRAIN</code></td><td><b>Adaptive Brain</b></td><td>"Team captain" that votes across the 4 classic strategies and picks stocks where multiple strategies agree, weighting recent winners higher.</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="callout red">
-        <b>Question 2: Are the Laptop Dashboard and GitHub Mobile Dashboard automatically in sync?</b><br />
-        <b>No — they are NOT automatically in sync with each other!</b> Here is what actually connects to what:
-      </div>
-
-      <table>
-        <thead><tr><th>Place</th><th>Which Database It Uses</th><th>Stays in Sync With</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>GitHub Actions + Mobile Dashboard + Telegram</b></td>
-            <td>GitHub's cloud copy of <code>Data/sharemarket.db</code></td>
-            <td><span class="pill p-green">YES</span> Always in sync with each other automatically!</td>
-          </tr>
-          <tr>
-            <td><b>Laptop Folder (<code>run_app.bat</code>)</b></td>
-            <td><code>E:\ShareMarketApp\Data\sharemarket.db</code></td>
-            <td><span class="pill p-amber">MANUAL</span> Updates from GitHub only when you run <code>git pull</code>.</td>
-          </tr>
-          <tr>
-            <td><b>Laptop IIS Site (<code>https://sharemarket.local</code>)</b></td>
-            <td><code>C:\inetpub\ShareMarketApp\Data\sharemarket.db</code></td>
-            <td><span class="pill p-red">SEPARATE</span> Has its own copied database — <code>git pull</code> does <b>not</b> update this file!</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Why That Matters (So You Don't Get Confused!)</h3>
-      <p>If <b>both</b> GitHub Actions (in the cloud) AND your laptop's IIS site (with Auto Engine ON) run during market hours, they will each take their <b>own separate paper trades</b>. Because one runs every 30 minutes at fixed times and the other runs every 60 seconds, their numbers can look slightly different.</p>
-
-      <h3>Recommended Simple Routine</h3>
-      <ol>
-        <li><b>Let GitHub Actions be the main paper-trading tracker.</b> It runs reliably Mon–Fri even when your laptop is off, and keeps your <b>iPhone dashboard + Telegram</b> 100% synced.</li>
-        <li><b>Use your Laptop IIS site (<code>https://sharemarket.local</code>) for research</b> — running Backtests, comparing strategies, or testing settings. If you don't want it recording separate duplicate paper trades, toggle <b>Auto Engine OFF</b> inside the laptop dashboard settings.</li>
-        <li><b>Want to view GitHub's latest trades on your laptop?</b> Open PowerShell and run:<br />
-          <code>cd E:\ShareMarketApp; git pull</code><br />
-          Then run <code>run_app.bat</code> (make sure IIS site is stopped first so they don't clash).
-        </li>
-      </ol>
     </section>
 
-    <!-- 8 -->
-    <section class="card" id="iphone">
-      <h2 class="sec-title">8. How to Save It Like a Real App on iPhone</h2>
-      <ol>
-        <li>Open <b>Safari</b> on your iPhone (use Safari, not Chrome, for the cleanest install).</li>
-        <li>Go to <code>https://sagarkarande.github.io/ShareMarketDashboard/</code></li>
-        <li>Tap the <b>Share</b> icon (square with upward arrow at the bottom).</li>
-        <li>Scroll down and tap <b>Add to Home Screen</b> → tap <b>Add</b>.</li>
-        <li>A <b>ShareMarket</b> icon now sits on your home screen and opens full-screen like a real mobile app!</li>
-      </ol>
-    </section>
-
-    <!-- 9 -->
-    <section class="card" id="safety">
-      <h2 class="sec-title">9. Important Safety Reminders</h2>
+    <!-- 9. DROPDOWNS -->
+    <section class="card" id="dropdowns">
+      <h2 class="sec-title">9. Every Dropdown &amp; Filter on iPhone</h2>
       <ul>
-        <li><b>100% Paper Trading:</b> Never risk real money until you watch forward paper results (especially <code>ORB + VWAP Pro</code> on <code>NIFTY50</code>) for at least <b>4–8 weeks</b>.</li>
-        <li><b>Public Link:</b> Free GitHub Pages is a public URL — completely safe for paper-trading stats and charts. Never put broker passwords, API keys, or Telegram tokens inside files in the repo.</li>
-        <li><b>Security Reminder:</b> If your original Telegram bot token was ever pasted into a chat, send <code>/revoke</code> to <code>@BotFather</code> on Telegram and update the GitHub Secret named <code>TELEGRAM_BOT_TOKEN</code>.</li>
+        <li><b>Signals tab → Strategy dropdown:</b> Shows <code>All Strategies</code> or filters the table down to just 1 strategy (great for checking only <code>ORB + VWAP Pro</code>!).</li>
+        <li><b>Trades tab → Strategy dropdown:</b> Same — view all 6 together or zoom into 1 strategy.</li>
+        <li><b>Trades tab → Status dropdown:</b> Filter by <code>Pending</code>, <code>Open</code>, <code>Closed Target</code>, <code>Closed SL</code>, <code>Closed EOD</code>, <code>Closed Trail</code>, or <code>Expired</code> (e.g., pick <code>Closed SL</code> to study all losses).</li>
       </ul>
     </section>
 
-    <div class="footer">
-      ShareMarketApp Mobile Dashboard Guide • Plain-English Edition • Paper Trading Only (₹0 Risk)
-    </div>
+    <!-- 10. REAL EXAMPLE -->
+    <section class="card" id="example">
+      <h2 class="sec-title">10. Real Example: Reading Mon, 28 Dec 2026 in 30 Seconds</h2>
+      <div class="callout">
+        On <b>28 Dec 2026</b>, Nifty was <b>+0.15% (SIDEWAYS)</b>. All 6 strategies bought 2 stocks each (12 LONG trades).<br>
+        • <b>11 of 12 trades</b> ended slightly green <i>before</i> fees (Gross: <b>+₹300.44</b>).<br>
+        • Every trade exited at <b>3:15 PM (<code>CLOSED_EOD</code>)</b> — zero SL hits, zero Target hits.<br>
+        • Because fees + slippage were <b>₹1,218.74</b> (~₹102/trade), the final Net P&amp;L was <b>-₹918.30</b>.<br>
+        • <b>Lesson:</b> Don't panic on flat days! Judge strategies after <b>4–8 weeks</b> of trades, not 1 day.
+      </div>
+    </section>
+
+    <!-- 11. SCHEDULE & IPHONE APP -->
+    <section class="card" id="schedule">
+      <h2 class="sec-title">11. Update Schedule &amp; Install as an iPhone App</h2>
+      <ul>
+        <li><b>Exact Mon–Fri times (`cron-job.org`, `Asia/Kolkata`):</b> <b>10:15 AM</b> (scan + picks + Telegram), <b>10:45 AM–2:45 PM</b> every 30 min (progress checks), <b>3:20 PM</b> (final EOD settle + Telegram summary).</li>
+        <li><b>Laptop OFF?</b> Still works 100%! Everything runs in the cloud.</li>
+        <li><b>Put it on your iPhone Home Screen:</b> Open the URL in <b>Safari</b> → tap the <b>Share icon</b> (box with arrow up) → <b>Add to Home Screen</b> → tap <b>Add</b>. It opens full-screen like a real app!</li>
+        <li><b>Want the bigger 8-tab laptop dashboard?</b> Double-click <code>Open_ShareMarket_Dashboard.bat</code> on your laptop — it pulls the newest GitHub trades and opens <code>https://sharemarket.local</code>.</li>
+      </ul>
+      <div class="callout warn">
+        <b>Golden Rule:</b> Watch your paper trades for <b>4–8 weeks at 1× Cash</b> before putting any real money in. Check the <b>Net P&amp;L</b>, <b>Profit Factor</b>, and <b>Max Drawdown</b> — not just Win Rate!
+      </div>
+    </section>
+
+    <footer>ShareMarketApp — Paper Trading Arena • Plain-English Mobile Guide (Updated 29 Dec 2026)</footer>
   </main>
 </body>
 </html>
