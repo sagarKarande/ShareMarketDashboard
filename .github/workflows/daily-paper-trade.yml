@@ -1,16 +1,11 @@
 name: ShareMarketApp Daily Paper Trade
 
 on:
-  schedule:
-    # Mon-Fri IST -> UTC (IST = UTC + 5:30)
-    # 10:15 IST -> 04:45 UTC (Daily Scan + Top-2 Picks + News Risk + Telegram Alert)
-    - cron: '45 4 * * 1-5'
-    # 10:45, 11:45, 12:45, 13:45, 14:45 IST -> 05:15..09:15 UTC
-    - cron: '15 5-9 * * 1-5'
-    # 11:15, 12:15, 13:15, 14:15 IST -> 05:45..08:45 UTC
-    - cron: '45 5-8 * * 1-5'
-    # 15:20 IST -> 09:50 UTC (EOD Auto Square-Off Settle + Full P&L Summary)
-    - cron: '50 9 * * 1-5'
+  # Exact-time Mon-Fri IST triggers are managed by cron-job.org via workflow_dispatch
+  # (GitHub Actions free-tier schedule: cron had ~9h delays / dropped runs on 28 Dec 2026).
+  # - 10:15 IST -> scan
+  # - 10:45, 11:15, 11:45, 12:15, 12:45, 13:15, 13:45, 14:15, 14:45 IST -> check
+  # - 15:20 IST -> settle
   workflow_dispatch:
     inputs:
       mode:
@@ -58,15 +53,7 @@ jobs:
         id: pick
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "45 4 * * 1-5" ]; then
-            echo "mode=scan" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "50 9 * * 1-5" ]; then
-            echo "mode=settle" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=check" >> "$GITHUB_OUTPUT"
-          fi
+          echo "mode=${{ inputs.mode || 'export' }}" >> "$GITHUB_OUTPUT"
 
       - name: Run ShareMarketApp (${{ steps.pick.outputs.mode }})
         env:
