@@ -63,7 +63,8 @@
   function renderAll() {
     if (!data) return;
     const t = data.totals || {};
-    $("subHeader").textContent = `Updated: ${data.generatedAtIst} • Cap ${inr0(data.capital)}`;
+    const lev = Number(data.intradayLeverage || 1);
+    $("subHeader").textContent = `Updated: ${data.generatedAtIst} • Cap ${inr0(data.capital)} • ${lev === 1 ? "1× Cash" : lev + "× MIS"}`;
     $("universePill").textContent = `${data.universeMode} • Top-${data.maxPositions}`;
     $("updatedPill").textContent = "Live Sync";
     $("updatedPill").className = "pill pill-live";

@@ -287,8 +287,8 @@ public sealed class BacktestEngine
                 TotalNetPnl = Math.Round(closed.Sum(t => t.NetPnl), 2),
                 DurationMs = sw.ElapsedMilliseconds,
                 Notes = multiScan
-                    ? $"MULTI-SCAN candle-by-candle ({orbEnd:hh\\:mm}–{entryCutoff:hh\\:mm}). Honest gap-through fills, entry cutoff enforced, fee-adjusted BE, Net=Gross-Fees-Slip."
-                    : $"SINGLE-SCAN honest baseline ({signalTime}, cutoff {effectiveEntryCutoff:hh\\:mm}). Gap-through fills, entry-bar SL check, fee-adjusted BE, Net=Gross-Fees-Slip."
+                    ? $"MULTI-SCAN ({orbEnd:hh\\:mm}–{entryCutoff:hh\\:mm}), Lev {settings.IntradayLeverage:0.#}x (risk {settings.RiskPerTradePct:0.#}%). Honest gap-through fills, fee-adjusted BE, Net=Gross-Fees-Slip."
+                    : $"SINGLE-SCAN ({signalTime}, cutoff {effectiveEntryCutoff:hh\\:mm}), Lev {settings.IntradayLeverage:0.#}x (risk {settings.RiskPerTradePct:0.#}%). Gap-through fills, entry-bar SL check, fee-adjusted BE, Net=Gross-Fees-Slip."
             };
 
             var runId = await _db.InsertBacktestRunAsync(run, allTrades);

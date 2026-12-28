@@ -156,6 +156,7 @@ public sealed class StrategyEngine
                 TotalCapital = settings.TotalCapital,
                 RiskPerTradePct = settings.RiskPerTradePct,
                 MaxAllocationPct = settings.MaxAllocationPct,
+                IntradayLeverage = settings.IntradayLeverage,
                 MaxOpenPositionsPerStrategy = 5,
                 OrbMinutes = settings.OrbMinutes,
                 MinRvol = settings.MinRvol,
@@ -585,16 +586,22 @@ public sealed class StrategyEngine
     private static (int Qty, decimal Alloc) SizePosition(AppSettings s, decimal entryPrice, decimal riskPerShare, bool equalSplit)
     {
         if (entryPrice <= 0 || s.TotalCapital <= 0) return (0, 0m);
-        decimal slotCap = s.TotalCapital * (s.MaxAllocationPct / 100m);
-        if (equalSplit)
-        {
-            slotCap = s.TotalCapital / Math.Max(1, s.MaxOpenPositionsPerStrategy);
-            int eqQty = (int)Math.Floor(slotCap / entryPrice);
-            return (Math.Max(0, eqQty), Math.Round(Math.Max(0, eqQty) * entryPrice, 2));
-        }
-
+        decimal lev = Math.Clamp(s.IntradayLeverage, 1.0m, 5.0m);
+        decimal slotCap = s.TotalCapital * (s.MaxAllocationPct / 100m) * lev;
         decimal maxRiskRs = s.TotalCapital * (s.RiskPerTradePct / 100m);
         int qtyByRisk = riskPerShare > 0 ? (int)Math.Floor(maxRiskRs / riskPerShare) : 0;
+
+        if (equalSplit)
+        {
+            decimal eqCap = (s.TotalCapital / Math.Max(1, s.MaxOpenPositionsPerStrategy)) * lev;
+            int eqQty = (int)Math.Floor(eqCap / entryPrice);
+            // Guardrail: when MIS leverage (>1x) is enabled, never bypass the per-trade risk cap.
+            if (lev > 1.0m && qtyByRisk > 0)
+                eqQty = Math.Min(eqQty, qtyByRisk);
+            eqQty = Math.Max(0, eqQty);
+            return (eqQty, Math.Round(eqQty * entryPrice, 2));
+        }
+
         int qtyByCap = (int)Math.Floor(slotCap / entryPrice);
         int qty = Math.Max(0, Math.Min(qtyByRisk, qtyByCap));
         return (qty, Math.Round(qty * entryPrice, 2));

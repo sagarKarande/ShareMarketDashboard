@@ -107,12 +107,14 @@
     $("dbPathLabel").textContent = `SQLite DB: ${data.dbPath}`;
     $("quickCapital").value = currentSettings.totalCapital;
     $("kpiCapital").textContent = inr0(currentSettings.totalCapital);
-    $("kpiRiskSub").textContent = `${currentSettings.riskPerTradePct}% risk/trade • Max ${currentSettings.maxAllocationPct}% alloc`;
+    const lev = Number(currentSettings.intradayLeverage || 1);
+    $("kpiRiskSub").textContent = `${currentSettings.riskPerTradePct}% risk/trade • Max ${currentSettings.maxAllocationPct}% • ${lev === 1 ? "1× Cash" : lev + "× MIS"}`;
 
     $("setCapital").value = currentSettings.totalCapital;
     $("setRiskPct").value = currentSettings.riskPerTradePct;
     $("setMaxAlloc").value = currentSettings.maxAllocationPct;
     $("setMaxPos").value = currentSettings.maxOpenPositionsPerStrategy;
+    $("setLeverage").value = String(lev);
     $("setOrbMin").value = currentSettings.orbMinutes;
     $("setMinRvol").value = currentSettings.minRvol;
     $("setMinOrbPct").value = currentSettings.minOrbRangePct;
@@ -157,6 +159,7 @@
         totalCapital: Number($("setCapital").value),
         riskPerTradePct: Number($("setRiskPct").value),
         maxAllocationPct: Number($("setMaxAlloc").value),
+        intradayLeverage: Number($("setLeverage").value || 1),
         maxOpenPositionsPerStrategy: Number($("setMaxPos").value),
         orbMinutes: Number($("setOrbMin").value),
         minRvol: Number($("setMinRvol").value),

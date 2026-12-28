@@ -179,6 +179,7 @@ app.MapPut("/api/settings", async (AppSettings incoming, DatabaseService db) =>
 
     incoming.RiskPerTradePct = Math.Clamp(incoming.RiskPerTradePct, 0.1m, 10m);
     incoming.MaxAllocationPct = Math.Clamp(incoming.MaxAllocationPct, 5m, 100m);
+    incoming.IntradayLeverage = Math.Clamp(incoming.IntradayLeverage, 1.0m, 5.0m);
     incoming.MaxOpenPositionsPerStrategy = Math.Clamp(incoming.MaxOpenPositionsPerStrategy, 1, 20);
     incoming.OrbMinutes = incoming.OrbMinutes >= 30 ? 30 : 15;
     incoming.ScanIntervalSeconds = Math.Clamp(incoming.ScanIntervalSeconds, 30, 600);

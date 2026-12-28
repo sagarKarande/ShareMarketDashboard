@@ -27,9 +27,12 @@ public sealed class NewsRiskService
 
     private static readonly string[] RedFlagKeywords =
     [
-        "q1 results", "q2 results", "q3 results", "q4 results", "quarterly results", "earnings",
+        "q1 results", "q2 results", "q3 results", "q4 results", "quarterly results",
+        "results today", "results tomorrow", "earnings miss", "earnings shock", "earnings slump",
+        "earnings drop", "earnings fall", "earnings plunge", "earnings warning",
         "profit warning", "guidance cut", "margin miss", "profit plunges", "profit drops", "profit falls",
-        "slumps", "crashes", "plunges", "tanks", "sebi", "sebi order", "fraud", "fraudulent", "scam",
+        "slumps", "crashes", "plunges", "tanks", "sebi order", "sebi notice", "sebi probe", "sebi fines",
+        "fraud", "fraudulent", "scam",
         "probe", "cci probe", "raid", "arrest", "penalty", "show-cause", "show cause", "gst notice",
         "trading halt", "suspended", "suspension", "f&o ban", "ban period", "asm ", "gsm ",
         "default", "nclt", "insolvency", "bankrupt", "downgrade", "downgraded", "rating cut",
@@ -116,14 +119,14 @@ public sealed class NewsRiskService
     private static NewsRiskReport ParseRss(string symbol, string xml)
     {
         var headlines = new List<NewsHeadline>();
+        var flaggedKeywords = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         string highest = "CLEAR";
-        var matchedFlags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         string topUrl = "";
 
         try
         {
             var doc = XDocument.Parse(xml);
-            var items = doc.Descendants("item").Take(6);
+            var items = doc.Descendants("item").Take(8);
             foreach (var item in items)
             {
                 var rawTitle = WebUtility.HtmlDecode(item.Element("title")?.Value ?? "").Trim();
@@ -132,7 +135,9 @@ public sealed class NewsRiskService
                 var source = (item.Element("source")?.Value ?? "").Trim();
                 if (string.IsNullOrWhiteSpace(rawTitle)) continue;
 
-                // Filter out noisy unrelated headlines that don't mention the ticker/company name hint
+                // Ignore unrelated Google News items that don't actually mention this stock/company.
+                if (!IsRelevantHeadline(rawTitle, symbol)) continue;
+
                 var lower = rawTitle.ToLowerInvariant();
                 var tag = "INFO";
                 string? hitRed = RedFlagKeywords.FirstOrDefault(k => lower.Contains(k, StringComparison.OrdinalIgnoreCase));
@@ -142,14 +147,14 @@ public sealed class NewsRiskService
                 {
                     tag = "RED_FLAG";
                     highest = "RED_FLAG";
-                    matchedFlags.Add(hitRed.Trim());
+                    flaggedKeywords[rawTitle] = hitRed.Trim();
                     if (string.IsNullOrEmpty(topUrl)) topUrl = link;
                 }
                 else if (hitWatch != null)
                 {
                     tag = "WATCH";
                     if (highest == "CLEAR") highest = "WATCH";
-                    matchedFlags.Add(hitWatch.Trim());
+                    flaggedKeywords[rawTitle] = hitWatch.Trim();
                     if (string.IsNullOrEmpty(topUrl)) topUrl = link;
                 }
 
@@ -161,22 +166,83 @@ public sealed class NewsRiskService
             return EmptyReport(symbol, "UNKNOWN", "Could not parse news feed");
         }
 
-        // Prioritize headlines that explicitly mention the symbol
+        // Prioritize severity first, then exact ticker mention
         headlines = headlines
             .OrderByDescending(h => h.Tag == "RED_FLAG" ? 2 : h.Tag == "WATCH" ? 1 : 0)
             .ThenByDescending(h => h.Title.Contains(symbol, StringComparison.OrdinalIgnoreCase) ? 1 : 0)
             .ToList();
 
-        if (string.IsNullOrEmpty(topUrl) && headlines.Count > 0) topUrl = headlines[0].Link;
+        var topFlagged = headlines.FirstOrDefault(h => h.Tag == highest);
+        if (topFlagged != null && !string.IsNullOrWhiteSpace(topFlagged.Link))
+            topUrl = topFlagged.Link;
+        else if (string.IsNullOrEmpty(topUrl) && headlines.Count > 0)
+            topUrl = headlines[0].Link;
 
+        // Always report the keyword that matched the ACTUAL displayed headline (never mix across items)
+        var topKeyword = topFlagged != null && flaggedKeywords.TryGetValue(topFlagged.Title, out var kw) ? kw : "";
         var summary = highest switch
         {
-            "RED_FLAG" => $"Red flag: {string.Join(", ", matchedFlags.Take(2))} — {TrimTitle(headlines.FirstOrDefault(h => h.Tag == "RED_FLAG")?.Title)}",
-            "WATCH" => $"Watch: {string.Join(", ", matchedFlags.Take(2))} — {TrimTitle(headlines.FirstOrDefault(h => h.Tag == "WATCH")?.Title)}",
-            _ => headlines.Count > 0 ? $"No red flags ({headlines.Count} recent item(s))" : "No major news (48h)"
+            "RED_FLAG" => $"Red flag: {topKeyword} — {TrimTitle(topFlagged?.Title)}",
+            "WATCH" => $"Watch: {topKeyword} — {TrimTitle(topFlagged?.Title)}",
+            _ => headlines.Count > 0 ? $"No red flags ({headlines.Count} relevant item(s))" : "No major news (48h)"
         };
 
         return new NewsRiskReport(symbol, highest, summary, topUrl, headlines.Take(4).ToList(), Data.DatabaseService.NowIst());
+    }
+
+    private static bool IsRelevantHeadline(string title, string symbol)
+    {
+        if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(symbol)) return false;
+        var lower = title.ToLowerInvariant();
+        var sym = symbol.Trim().ToLowerInvariant();
+        if (sym.Length <= 4)
+        {
+            if (System.Text.RegularExpressions.Regex.IsMatch(lower, $@"(?<![a-z0-9]){System.Text.RegularExpressions.Regex.Escape(sym)}(?![a-z0-9])"))
+                return true;
+        }
+        else if (lower.Contains(sym, StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        // Common NSE ticker-to-name aliases where headlines rarely print the exact ticker
+        var aliases = sym switch
+        {
+            "drreddy" => new[] { "dr reddy", "dr. reddy", "reddy's" },
+            "m&m" => ["mahindra"],
+            "hdfcbank" => ["hdfc bank", "hdfc"],
+            "icicibank" => ["icici bank", "icici"],
+            "kotakbank" => ["kotak"],
+            "axisbank" => ["axis bank"],
+            "indusindbk" => ["indusind"],
+            "sbin" => ["sbi ", "state bank"],
+            "bhartiartl" => ["bharti airtel", "airtel"],
+            "adaniports" => ["adani port"],
+            "adanient" => ["adani ent"],
+            "bajfinance" => ["bajaj finance"],
+            "bajajfinsv" => ["bajaj finserv"],
+            "bajaj-auto" => ["bajaj auto"],
+            "hindunilvr" => ["hindustan unilever", "hul "],
+            "tatamotors" => ["tata motors"],
+            "tatasteel" => ["tata steel"],
+            "tataconsum" => ["tata consumer"],
+            "powergrid" => ["power grid"],
+            "coalindia" => ["coal india"],
+            "sunpharma" => ["sun pharma"],
+            "maruti" => ["maruti suzuki"],
+            "heromotoco" => ["hero motocorp"],
+            "eichermot" => ["eicher"],
+            "ultracemco" => ["ultratech"],
+            "shreecem" => ["shree cement"],
+            "jswsteel" => ["jsw steel"],
+            "hindalco" => ["hindalco"],
+            "apollohosp" => ["apollo hospital"],
+            "idfcfirstb" => ["idfc first"],
+            "lt" => ["larsen", "l&t"],
+            _ => Array.Empty<string>()
+        };
+
+        return aliases.Any(a => lower.Contains(a, StringComparison.Ordinal));
     }
 
     private static string TrimTitle(string? s)

@@ -548,6 +548,14 @@
             <div class="field"><label>Risk Per Trade (%)</label><input type="number" id="setRiskPct" class="input" min="0.1" max="10" step="0.1" /></div>
             <div class="field"><label>Max Allocation / Trade (%)</label><input type="number" id="setMaxAlloc" class="input" min="5" max="100" step="1" /></div>
             <div class="field"><label>Max Positions / Strategy</label><input type="number" id="setMaxPos" class="input" min="1" max="20" /></div>
+            <div class="field"><label>MIS Intraday Leverage (Margin)</label>
+              <select id="setLeverage" class="select">
+                <option value="1">1× Cash / No Margin (Recommended)</option>
+                <option value="2">2× MIS Margin (Risk cap kept)</option>
+                <option value="3">3× MIS Margin (Risk cap kept)</option>
+                <option value="5">5× Max SEBI MIS (Risk cap kept)</option>
+              </select>
+            </div>
 
             <div class="field"><label>ORB Window (Minutes)</label>
               <select id="setOrbMin" class="select">

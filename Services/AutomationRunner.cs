@@ -569,6 +569,7 @@ public sealed class AutomationRunner
             universeMode = settings.UniverseMode,
             maxPositions = settings.MaxOpenPositionsPerStrategy,
             maxAllocationPct = settings.MaxAllocationPct,
+            intradayLeverage = settings.IntradayLeverage,
             slippagePct = settings.SlippagePct,
             usingDemoFallback = liveTrades.Count == 0 && allTrades.Count > 0,
             activeStrategies = settings.ActiveStrategies,

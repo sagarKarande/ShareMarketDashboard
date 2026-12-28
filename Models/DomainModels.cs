@@ -5,6 +5,7 @@ public sealed class AppSettings
     public decimal TotalCapital { get; set; } = 100000m;
     public decimal RiskPerTradePct { get; set; } = 1.0m;       // 1% of capital per trade
     public decimal MaxAllocationPct { get; set; } = 50.0m;     // max 50% in one position (Top-2 = ₹50k each on ₹1L)
+    public decimal IntradayLeverage { get; set; } = 1.0m;      // 1.0x cash (safe default) up to 5.0x SEBI MIS; 1% risk cap always enforced
     public int MaxOpenPositionsPerStrategy { get; set; } = 2;  // Top-2 highest conviction setups beat diluted Top-5
     public int OrbMinutes { get; set; } = 15;                  // 15 or 30
     public decimal MinRvol { get; set; } = 1.2m;
